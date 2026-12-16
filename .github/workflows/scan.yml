@@ -1,5 +1,7 @@
 name: NOVA public market scanner
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
