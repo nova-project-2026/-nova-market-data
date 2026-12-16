@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Scan Toobit public market data
-        run: python -m app.scan_snapshot --output signals.json --min-quality 75
+        run: python scanner.py
       - name: Publish snapshot
         run: |
           git config user.name "github-actions[bot]"
