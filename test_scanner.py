@@ -1,35 +1,43 @@
 import unittest
 from scanner import is_crypto_contract
 
+COINS={"BTC","ETH","SOL"}
+
 class ContractUniverseTests(unittest.TestCase):
-    def test_accepts_crypto_perpetual(self):
+    def test_accepts_listed_crypto_perpetual(self):
         self.assertTrue(is_crypto_contract({
-            "symbol": "BTC-SWAP-USDT", "status": "TRADING",
-            "underlying": "BTC", "quoteAsset": "USDT", "categories": ["Mainstream"]
-        }))
+            "symbol":"BTC-SWAP-USDT","status":"TRADING","underlying":"BTC",
+            "quoteAsset":"USDT","categories":["New"]
+        },COINS))
 
-    def test_rejects_tradfi_stock(self):
+    def test_rejects_tradfi_stock_not_in_coin_registry(self):
         self.assertFalse(is_crypto_contract({
-            "symbol": "NVDA-SWAP-USDT", "status": "TRADING",
-            "underlying": "NVDA", "quoteAsset": "USDT", "categories": ["New", "TradFi"]
-        }))
+            "symbol":"NVDA-SWAP-USDT","status":"TRADING","underlying":"NVDA",
+            "quoteAsset":"USDT","categories":["New","TradFi"]
+        },COINS))
 
-    def test_rejects_tradfi_commodity(self):
+    def test_rejects_tradfi_commodity_not_in_coin_registry(self):
         self.assertFalse(is_crypto_contract({
-            "symbol": "XAU-SWAP-USDT", "status": "TRADING",
-            "underlying": "XAU", "quoteAsset": "USDT", "categories": ["TradFi", "Commodities"]
-        }))
+            "symbol":"XAU-SWAP-USDT","status":"TRADING","underlying":"XAU",
+            "quoteAsset":"USDT","categories":["New","TradFi"]
+        },COINS))
+
+    def test_rejects_explicit_non_crypto_category(self):
+        self.assertFalse(is_crypto_contract({
+            "symbol":"BTC-SWAP-USDT","status":"TRADING","underlying":"BTC",
+            "quoteAsset":"USDT","categories":["Stocks"]
+        },COINS))
 
     def test_rejects_missing_underlying(self):
         self.assertFalse(is_crypto_contract({
-            "symbol": "BTC-SWAP-USDT", "status": "TRADING", "quoteAsset": "USDT"
-        }))
+            "symbol":"BTC-SWAP-USDT","status":"TRADING","quoteAsset":"USDT"
+        },COINS))
 
     def test_rejects_non_trading_contract(self):
         self.assertFalse(is_crypto_contract({
-            "symbol": "BTC-SWAP-USDT", "status": "OFFLINE",
-            "underlying": "BTC", "quoteAsset": "USDT"
-        }))
+            "symbol":"BTC-SWAP-USDT","status":"OFFLINE","underlying":"BTC",
+            "quoteAsset":"USDT"
+        },COINS))
 
-if __name__ == "__main__":
+if __name__=="__main__":
     unittest.main()
