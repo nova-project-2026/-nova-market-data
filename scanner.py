@@ -43,8 +43,10 @@ def is_crypto_contract(contract, listed_coins):
     return True
 
 def is_fresh_candle(candle_open_time, now_ms, interval_ms, tolerance_ms=120_000):
+    # The scanner removes the currently forming candle, so the latest retained
+    # candle can be almost two intervals old by its opening timestamp.
     age = now_ms - int(candle_open_time)
-    return 0 <= age <= interval_ms + tolerance_ms
+    return 0 <= age <= (2 * interval_ms) + tolerance_ms
 
 def analyze(symbol,frame,bars):
     if len(bars)<60: return None
