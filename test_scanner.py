@@ -1,9 +1,18 @@
 import unittest
-from scanner import is_crypto_contract
+from scanner import is_crypto_contract, is_fresh_candle
 
 COINS={"BTC","ETH","SOL"}
 
 class ContractUniverseTests(unittest.TestCase):
+    def test_accepts_latest_closed_candle_within_tolerance(self):
+        self.assertTrue(is_fresh_candle(1_000_000, 1_360_000, 300_000))
+
+    def test_rejects_stale_candle_older_than_one_interval(self):
+        self.assertFalse(is_fresh_candle(1_000_000, 1_800_000, 300_000))
+
+    def test_rejects_future_candle_timestamp(self):
+        self.assertFalse(is_fresh_candle(1_100_000, 1_000_000, 300_000))
+
     def test_accepts_listed_crypto_perpetual(self):
         self.assertTrue(is_crypto_contract({
             "symbol":"BTC-SWAP-USDT","status":"TRADING","underlying":"BTC",
