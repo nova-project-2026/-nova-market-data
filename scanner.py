@@ -26,6 +26,23 @@ def rsi(v,n=14):
         g=((n-1)*g+max(x,0))/n; l=((n-1)*l+max(-x,0))/n
     return 100 if l==0 else 100-100/(1+g/l)
 
+TRADFI_CATEGORIES={"tradfi","stocks","commodities","forex","indices"}
+
+def is_crypto_contract(contract):
+    """Fail closed on Toobit TradFi contracts; require a USDT perpetual with an underlying."""
+    symbol=str(contract.get("symbol","")).upper()
+    underlying=str(contract.get("underlying","")).strip().upper()
+    categories=contract.get("categories") or []
+    category_names={str(x).strip().lower() for x in categories}
+    if contract.get("status")!="TRADING" or not symbol.endswith("-SWAP-USDT"):
+        return False
+    if not underlying or contract.get("quoteAsset")!="USDT":
+        return False
+    if category_names & TRADFI_CATEGORIES:
+        return False
+    # Toobit tags traditional-finance contracts with the TradFi category.
+    return True
+
 def analyze(symbol,frame,bars):
     if len(bars)<60: return None
     c=[float(x[4]) for x in bars]
@@ -51,7 +68,7 @@ async def fetch(client,path,params=None):
 async def scan_frame(client,frame):
     info=await fetch(client,"/api/v1/exchangeInfo")
     contracts=info.get("contracts",[]) if isinstance(info,dict) else []
-    symbols=[x["symbol"] for x in contracts if x.get("status")=="TRADING" and x.get("symbol","").endswith("-SWAP-USDT")]
+    symbols=[x["symbol"] for x in contracts if is_crypto_contract(x)]
     try:
         ticks=rows(await fetch(client,"/quote/v1/contract/ticker/24hr"))
         volume={x.get("s"):float(x.get("qv",0) or 0) for x in ticks if x.get("s")}
@@ -66,7 +83,7 @@ async def scan_frame(client,frame):
                 data=rows(await fetch(client,"/quote/v1/klines",{"symbol":symbol,"interval":frame,"startTime":now-step*999,"endTime":now,"limit":1000}))
                 if len(data)<61:return None
                 data=data[:-1]
-                if now-int(data[-1][0])>step*3:return None
+                if now-int(data[-1][0])>step*2+30000:return None
                 sig=analyze(symbol,frame,data)
                 if not sig or sig["quality_score"]<75:return None
                 sig["quote_volume_24h"]=round(volume.get(symbol,0),2)
