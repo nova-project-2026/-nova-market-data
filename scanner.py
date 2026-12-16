@@ -42,6 +42,10 @@ def is_crypto_contract(contract, listed_coins):
         return False
     return True
 
+def is_fresh_candle(candle_open_time, now_ms, interval_ms, tolerance_ms=120_000):
+    age = now_ms - int(candle_open_time)
+    return 0 <= age <= interval_ms + tolerance_ms
+
 def analyze(symbol,frame,bars):
     if len(bars)<60: return None
     c=[float(x[4]) for x in bars]
@@ -85,7 +89,7 @@ async def scan_frame(client,frame):
                 data=rows(await fetch(client,"/quote/v1/klines",{"symbol":symbol,"interval":frame,"startTime":now-step*999,"endTime":now,"limit":1000}))
                 if len(data)<61:return None
                 data=data[:-1]
-                if now-int(data[-1][0])>step*2+30000:return None
+                if not is_fresh_candle(data[-1][0], now, step):return None
                 sig=analyze(symbol,frame,data)
                 if not sig or sig["quality_score"]<75:return None
                 sig["quote_volume_24h"]=round(volume.get(symbol,0),2)
