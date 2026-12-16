@@ -67,7 +67,7 @@ async def fetch(client,path,params=None):
 async def scan_frame(client,frame):
     info=await fetch(client,"/api/v1/exchangeInfo")
     contracts=info.get("contracts",[]) if isinstance(info,dict) else []
-    listed_coins={str(x.get("coinId","")).upper() for x in (info.get("coins",[]) if isinstance(info,dict) else []) if x.get("coinId")}\n    symbols=[x["symbol"] for x in contracts if is_crypto_contract(x,listed_coins)]
+    listed_coins={str(x.get("coinId","")).upper() for x in (info.get("coins",[]) if isinstance(info,dict) else []) if x.get("coinId")}\n    if not listed_coins: raise RuntimeError("Toobit coin registry missing; refusing to publish an unverified universe.")\n    symbols=[x["symbol"] for x in contracts if is_crypto_contract(x,listed_coins)]
     try:
         ticks=rows(await fetch(client,"/quote/v1/contract/ticker/24hr"))
         volume={x.get("s"):float(x.get("qv",0) or 0) for x in ticks if x.get("s")}
