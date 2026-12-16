@@ -26,7 +26,7 @@ def rsi(v,n=14):
         g=((n-1)*g+max(x,0))/n; l=((n-1)*l+max(-x,0))/n
     return 100 if l==0 else 100-100/(1+g/l)
 
-NON_CRYPTO_CATEGORIES={"stocks","equities","commodities","forex","indices","indices"}
+NON_CRYPTO_CATEGORIES={"stocks","equities","commodities","forex" ,"indices"}
 
 def is_crypto_contract(contract, listed_coins):
     """Accept only active USDT perpetuals whose underlying is a listed Toobit coin."""
