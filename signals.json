@@ -1,0 +1,19 @@
+{
+  "service": "NOVA read-only Toobit futures scanner",
+  "generated_at": null,
+  "intervals": [
+    "5m",
+    "15m",
+    "1h",
+    "4h"
+  ],
+  "minimum_quality": 75,
+  "signals_count": 0,
+  "signals": [],
+  "interval_status": {},
+  "errors": [],
+  "probability_note": "quality_score is not a calibrated win probability; probability is not available yet.",
+  "account_access": false,
+  "trading_enabled": false,
+  "status": "WAITING_FOR_FIRST_SCAN"
+}
