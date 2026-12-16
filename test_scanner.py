@@ -4,11 +4,11 @@ from scanner import is_crypto_contract, is_fresh_candle
 COINS={"BTC","ETH","SOL"}
 
 class ContractUniverseTests(unittest.TestCase):
-    def test_accepts_latest_closed_candle_within_tolerance(self):
-        self.assertTrue(is_fresh_candle(1_000_000, 1_360_000, 300_000))
+    def test_accepts_latest_closed_candle_after_forming_bar_is_removed(self):
+        self.assertTrue(is_fresh_candle(1_000_000, 1_660_000, 300_000))
 
-    def test_rejects_stale_candle_older_than_one_interval(self):
-        self.assertFalse(is_fresh_candle(1_000_000, 1_800_000, 300_000))
+    def test_rejects_candle_older_than_two_intervals_and_tolerance(self):
+        self.assertFalse(is_fresh_candle(1_000_000, 1_780_000, 300_000))
 
     def test_rejects_future_candle_timestamp(self):
         self.assertFalse(is_fresh_candle(1_100_000, 1_000_000, 300_000))
