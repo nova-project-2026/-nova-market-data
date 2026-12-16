@@ -26,10 +26,10 @@ def rsi(v,n=14):
         g=((n-1)*g+max(x,0))/n; l=((n-1)*l+max(-x,0))/n
     return 100 if l==0 else 100-100/(1+g/l)
 
-TRADFI_CATEGORIES={"tradfi","stocks","commodities","forex","indices"}
+NON_CRYPTO_CATEGORIES={"stocks","equities","commodities","forex","indices","indices"}
 
-def is_crypto_contract(contract):
-    """Fail closed on Toobit TradFi contracts; require a USDT perpetual with an underlying."""
+def is_crypto_contract(contract, listed_coins):
+    """Accept only active USDT perpetuals whose underlying is a listed Toobit coin."""
     symbol=str(contract.get("symbol","")).upper()
     underlying=str(contract.get("underlying","")).strip().upper()
     categories=contract.get("categories") or []
@@ -38,9 +38,8 @@ def is_crypto_contract(contract):
         return False
     if not underlying or contract.get("quoteAsset")!="USDT":
         return False
-    if category_names & TRADFI_CATEGORIES:
+    if underlying not in listed_coins or category_names & NON_CRYPTO_CATEGORIES:
         return False
-    # Toobit tags traditional-finance contracts with the TradFi category.
     return True
 
 def analyze(symbol,frame,bars):
@@ -68,7 +67,7 @@ async def fetch(client,path,params=None):
 async def scan_frame(client,frame):
     info=await fetch(client,"/api/v1/exchangeInfo")
     contracts=info.get("contracts",[]) if isinstance(info,dict) else []
-    symbols=[x["symbol"] for x in contracts if is_crypto_contract(x)]
+    listed_coins={str(x.get("coinId","")).upper() for x in (info.get("coins",[]) if isinstance(info,dict) else []) if x.get("coinId")}\n    symbols=[x["symbol"] for x in contracts if is_crypto_contract(x,listed_coins)]
     try:
         ticks=rows(await fetch(client,"/quote/v1/contract/ticker/24hr"))
         volume={x.get("s"):float(x.get("qv",0) or 0) for x in ticks if x.get("s")}
