@@ -57,6 +57,12 @@ TRUSTED = ("reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com", "b
 
 def classify(title: str, source: str) -> dict | None:
     text = title.lower()
+    # Drop obvious historical/cultural uses of conflict terms that are not market events.
+    if any(term in text for term in (
+        "in history", "history of", "museum", "art of war", "historical novel",
+        "video game", "movie review", "film review", "ancient warfare"
+    )):
+        return None
     e_hits = sum(term in text for term in ECONOMIC)
     p_hits = sum(term in text for term in POLITICAL)
     if not e_hits and not p_hits:
@@ -189,6 +195,8 @@ def main() -> None:
                 continue
     fresh, provider = fetch_articles()
     now = int(time.time() * 1000)
+    fresh = [item for item in fresh
+             if now - WINDOW_MS <= int(item["published_at"]) <= now + 5 * 60 * 1000]
     previous_state = {}
     if STATE.exists():
         try:
