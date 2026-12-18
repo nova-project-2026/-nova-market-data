@@ -230,8 +230,14 @@ def _fetch_official_rss() -> tuple[list[dict], str]:
         except Exception as exc:
             failures.append(f"{label}: {exc}")
             print(f"{label} RSS unavailable: {exc}")
-    if not successful:
-        raise RuntimeError("All official RSS feeds failed: " + "; ".join(failures))
+    economic_sources = {"Federal Reserve", "Bureau of Labor Statistics", "SEC",
+                        "European Central Bank", "BBC Business", "CoinDesk", "Cointelegraph"}
+    political_sources = {"UN News", "BBC World"}
+    if not (economic_sources.intersection(successful) and political_sources.intersection(successful)):
+        raise RuntimeError(
+            "Official RSS coverage incomplete; need at least one economic and one political source. "
+            + "Successful=" + ", ".join(successful) + "; failures=" + "; ".join(failures)
+        )
     provider = "Official RSS feeds: " + ", ".join(successful)
     return results, provider
 
