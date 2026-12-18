@@ -32,7 +32,8 @@ QUERY = (
 )
 ECONOMIC = (
     "federal reserve", "fed rate", "interest rate", "central bank", "inflation", "cpi",
-    "pce", "nonfarm payroll", "payrolls", "unemployment", "jobs report", "gdp",
+    "pce", "consumer price index", "producer price index", "nonfarm payroll", "payrolls",
+    "employment situation", "labor market", "unemployment", "jobs report", "gdp", "fomc", "monetary policy",
     "treasury", "bond yield", "bank failure", "bank collapse", "default", "debt ceiling",
     "government shutdown", "liquidity crisis", "recession", "bankruptcy", "exchange hack",
     "exchange hacked",
@@ -45,7 +46,7 @@ POLITICAL = (
     "crypto regulation", "crypto ban", "etf approval", "etf rejection",
 )
 HIGH_IMPACT = (
-    "rate decision", "rate hike", "rate cut", "raises interest rates", "cuts interest rates",
+    "rate decision", "rate hike", "rate cut", "fomc", "raises interest rates", "cuts interest rates",
     "interest rate hike", "interest rate cut", "rate increase", "rate decrease",
     "cpi", "pce", "nonfarm payroll",
     "emergency meeting", "sanctions", "tariff", "election", "government collapse",
@@ -55,7 +56,8 @@ HIGH_IMPACT = (
     "sec approves", "etf approval", "etf rejection",
 )
 TRUSTED = ("reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com", "bbc.com",
-           "cnbc.com", "marketwatch.com", "coindesk.com", "theblock.co", "usbank.com")
+           "cnbc.com", "marketwatch.com", "coindesk.com", "theblock.co", "cointelegraph.com",
+           "usbank.com", "un.org", "europa.eu", "bbc.co.uk")
 
 
 def classify(title: str, source: str) -> dict | None:
@@ -174,6 +176,66 @@ def _fetch_google_news_rss() -> list[dict]:
     return result
 
 
+OFFICIAL_RSS_SOURCES = (
+    ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("Bureau of Labor Statistics", "https://www.bls.gov/feed/bls_latest.rss"),
+    ("SEC", "https://www.sec.gov/news/pressreleases.rss"),
+    ("European Central Bank", "https://www.ecb.europa.eu/rss/press.html"),
+    ("UN News", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
+    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+    ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
+    ("Cointelegraph", "https://cointelegraph.com/rss"),
+)
+
+
+def _child_text(node: ET.Element, wanted: str) -> str:
+    for child in list(node):
+        if child.tag.rsplit("}", 1)[-1].lower() == wanted.lower():
+            return (child.text or "").strip()
+    return ""
+
+
+def _fetch_official_rss() -> tuple[list[dict], str]:
+    results = []
+    successful = []
+    failures = []
+    for label, url in OFFICIAL_RSS_SOURCES:
+        try:
+            request = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 NOVA-AI-Trader-NewsFeed/1.0",
+                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
+            })
+            with urllib.request.urlopen(request, timeout=12) as response:
+                root = ET.fromstring(response.read())
+            domain = urllib.parse.urlparse(url).netloc.lower()
+            count_before = len(results)
+            for node in root.iter():
+                if node.tag.rsplit("}", 1)[-1].lower() not in ("item", "entry"):
+                    continue
+                title = _child_text(node, "title")
+                link = ""
+                for child in list(node):
+                    if child.tag.rsplit("}", 1)[-1].lower() == "link":
+                        link = (child.attrib.get("href") or child.text or "").strip()
+                        if link:
+                            break
+                stamp = (_child_text(node, "pubDate") or _child_text(node, "published")
+                         or _child_text(node, "updated") or _child_text(node, "date"))
+                item = _parse_article(title, link or url, domain, stamp, f"Official RSS: {label}")
+                if item:
+                    results.append(item)
+            successful.append(label)
+            print(f"{label}: parsed {len(results) - count_before} matching headlines.")
+        except Exception as exc:
+            failures.append(f"{label}: {exc}")
+            print(f"{label} RSS unavailable: {exc}")
+    if not successful:
+        raise RuntimeError("All official RSS feeds failed: " + "; ".join(failures))
+    provider = "Official RSS feeds: " + ", ".join(successful)
+    return results, provider
+
+
 def fetch_articles() -> tuple[list[dict], str]:
     try:
         return _fetch_gdelt(), "GDELT DOC 2.0"
@@ -182,7 +244,13 @@ def fetch_articles() -> tuple[list[dict], str]:
         try:
             return _fetch_google_news_rss(), "Google News RSS fallback"
         except Exception as rss_error:
-            raise RuntimeError(f"Both news sources failed: GDELT={gdelt_error}; RSS={rss_error}")
+            print(f"Google News RSS unavailable ({rss_error}); trying direct publisher feeds.")
+            try:
+                return _fetch_official_rss()
+            except Exception as official_error:
+                raise RuntimeError(
+                    f"All news sources failed: GDELT={gdelt_error}; GoogleRSS={rss_error}; OfficialRSS={official_error}"
+                )
 
 def main() -> None:
     NEWS_DIR.mkdir(parents=True, exist_ok=True)
