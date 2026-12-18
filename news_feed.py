@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 NEWS_DIR = ROOT / "news"
 ARCHIVE = NEWS_DIR / "events.jsonl"
 FEED = NEWS_DIR / "events.json"
+STATE = NEWS_DIR / "state.json"
+MAX_GAP_MS = 15 * 60 * 1000
 WINDOW_MS = 14 * 24 * 60 * 60 * 1000
 QUERY = (
     '("Federal Reserve" OR inflation OR CPI OR PCE OR "interest rate" OR '
@@ -114,7 +116,6 @@ def fetch_articles() -> list[dict]:
 
 def main() -> None:
     NEWS_DIR.mkdir(parents=True, exist_ok=True)
-    now = int(time.time() * 1000)
     existing = []
     if ARCHIVE.exists():
         for line in ARCHIVE.read_text(encoding="utf-8").splitlines():
@@ -125,6 +126,18 @@ def main() -> None:
             except (ValueError, TypeError, json.JSONDecodeError):
                 continue
     fresh = fetch_articles()
+    now = int(time.time() * 1000)
+    previous_state = {}
+    if STATE.exists():
+        try:
+            previous_state = json.loads(STATE.read_text(encoding="utf-8"))
+        except (ValueError, json.JSONDecodeError):
+            previous_state = {}
+    previous_end = int(previous_state.get("coverage_end", 0) or 0)
+    previous_start = int(previous_state.get("coverage_start", 0) or 0)
+    # Never claim continuous historical news coverage after a long collector outage.
+    coverage_start = previous_start if previous_start and previous_end and now - previous_end <= MAX_GAP_MS else now
+    coverage_start = max(coverage_start, now - WINDOW_MS)
     merged = {item["id"]: item for item in existing}
     for item in fresh:
         merged[item["id"]] = item
@@ -138,6 +151,8 @@ def main() -> None:
         "schema_version": 1,
         "provider": "GDELT DOC 2.0",
         "generated_at": now,
+        "coverage_start": coverage_start,
+        "coverage_end": now,
         "timestamp_semantics": "published_at is GDELT seendate, an indexing/publication proxy",
         "status": "ok",
         "event_count": len(events),
