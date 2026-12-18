@@ -45,14 +45,17 @@ POLITICAL = (
     "crypto regulation", "crypto ban", "etf approval", "etf rejection",
 )
 HIGH_IMPACT = (
-    "rate decision", "rate hike", "rate cut", "cpi", "pce", "nonfarm payroll",
+    "rate decision", "rate hike", "rate cut", "raises interest rates", "cuts interest rates",
+    "interest rate hike", "interest rate cut", "rate increase", "rate decrease",
+    "cpi", "pce", "nonfarm payroll",
     "emergency meeting", "sanctions", "tariff", "election", "government collapse",
     "coup", "invasion", "military strike", "airstrike", "war ", "missile",
     "bank failure", "bank collapse", "default", "government shutdown", "debt ceiling",
     "exchange hack", "exchange hacked", "crypto ban", "crypto regulation",
     "sec approves", "etf approval", "etf rejection",
 )
-TRUSTED = ("reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com", "bbc.com")
+TRUSTED = ("reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com", "bbc.com",
+           "cnbc.com", "marketwatch.com", "coindesk.com", "theblock.co", "usbank.com")
 
 
 def classify(title: str, source: str) -> dict | None:
