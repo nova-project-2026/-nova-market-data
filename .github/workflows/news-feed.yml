@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news/events.json news/events.jsonl
+          git add news/events.json news/events.jsonl news/state.json
           if git diff --cached --quiet; then
             echo "News feed unchanged."
             exit 0
