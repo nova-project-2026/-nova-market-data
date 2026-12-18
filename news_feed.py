@@ -120,15 +120,15 @@ def _fetch_gdelt() -> list[dict]:
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + params
     request = urllib.request.Request(url, headers={"User-Agent": "NOVA-AI-Trader-NewsFeed/1.0"})
     payload = None
-    for attempt in range(4):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(request, timeout=25) as response:
+            with urllib.request.urlopen(request, timeout=12) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             break
         except Exception:
-            if attempt == 3:
+            if attempt == 1:
                 raise
-            time.sleep(8 * (2 ** attempt))
+            time.sleep(4)
     if not isinstance(payload.get("articles"), list):
         raise RuntimeError("GDELT response has no articles array")
     result = []
@@ -151,7 +151,7 @@ def _fetch_google_news_rss() -> list[dict]:
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 NOVA-AI-Trader-NewsFeed/1.0"
     })
-    with urllib.request.urlopen(request, timeout=25) as response:
+    with urllib.request.urlopen(request, timeout=15) as response:
         root = ET.fromstring(response.read())
     result = []
     for node in root.findall("./channel/item"):
