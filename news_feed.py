@@ -20,7 +20,7 @@ NEWS_DIR = ROOT / "news"
 ARCHIVE = NEWS_DIR / "events.jsonl"
 FEED = NEWS_DIR / "events.json"
 STATE = NEWS_DIR / "state.json"
-MAX_GAP_MS = 15 * 60 * 1000
+MAX_GAP_MS = 25 * 60 * 1000
 WINDOW_MS = 14 * 24 * 60 * 60 * 1000
 QUERY = (
     '("Federal Reserve" OR inflation OR CPI OR PCE OR "interest rate" OR '
@@ -83,8 +83,20 @@ def fetch_articles() -> list[dict]:
     })
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + params
     request = urllib.request.Request(url, headers={"User-Agent": "NOVA-AI-Trader-NewsFeed/1.0"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    payload = None
+    last_error = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_error = exc
+            if attempt == 3:
+                raise
+            time.sleep(8 * (2 ** attempt))
+    if payload is None:
+        raise RuntimeError(f"GDELT fetch failed: {last_error}")
     if not isinstance(payload.get("articles"), list):
         raise RuntimeError("GDELT response has no articles array")
     result = []
