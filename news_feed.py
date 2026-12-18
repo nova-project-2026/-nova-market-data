@@ -223,6 +223,8 @@ def main() -> None:
     }
     FEED.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8")
+    STATE.write_text(json.dumps({"coverage_start": coverage_start, "coverage_end": now},
+                                separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Published {len(events)} deduplicated events; fetched {len(fresh)} new rows.")
 
 
