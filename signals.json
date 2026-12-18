@@ -1,6 +1,6 @@
 {
   "service": "NOVA read-only Toobit futures scanner",
-  "generated_at": 1797598967802,
+  "generated_at": 1797598993098,
   "intervals": [
     "5m",
     "15m",
@@ -31,8 +31,8 @@
         "atr14": 0.0077142857
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 30893224.63,
-      "data_age_seconds": 464
+      "quote_volume_24h": 30887661.44,
+      "data_age_seconds": 490
     },
     {
       "symbol": "PAXG-SWAP-USDT",
@@ -55,8 +55,8 @@
         "atr14": 5.4028571429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 5899776.01,
-      "data_age_seconds": 1067
+      "quote_volume_24h": 5899552.64,
+      "data_age_seconds": 1092
     },
     {
       "symbol": "SOL-SWAP-USDT",
@@ -79,8 +79,8 @@
         "atr14": 0.0964285714
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 832555025.98,
-      "data_age_seconds": 464
+      "quote_volume_24h": 831715323.44,
+      "data_age_seconds": 489
     },
     {
       "symbol": "BTC-SWAP-USDT",
@@ -103,8 +103,8 @@
         "atr14": 78.4571428571
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 5662497966.55,
-      "data_age_seconds": 464
+      "quote_volume_24h": 5661016260.57,
+      "data_age_seconds": 489
     },
     {
       "symbol": "SUI-SWAP-USDT",
@@ -127,8 +127,8 @@
         "atr14": 0.0011
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 11588865.23,
-      "data_age_seconds": 465
+      "quote_volume_24h": 11586748.12,
+      "data_age_seconds": 491
     },
     {
       "symbol": "1000PEPE-SWAP-USDT",
@@ -151,8 +151,8 @@
         "atr14": 7.6571e-06
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 22135747.59,
-      "data_age_seconds": 465
+      "quote_volume_24h": 22114005.95,
+      "data_age_seconds": 491
     },
     {
       "symbol": "JASMY-SWAP-USDT",
@@ -175,8 +175,8 @@
         "atr14": 5.9286e-06
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 20673831.65,
-      "data_age_seconds": 465
+      "quote_volume_24h": 20656296.99,
+      "data_age_seconds": 491
     },
     {
       "symbol": "ADA-SWAP-USDT",
@@ -199,8 +199,8 @@
         "atr14": 0.0002714286
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 48329630.98,
-      "data_age_seconds": 464
+      "quote_volume_24h": 48355818.45,
+      "data_age_seconds": 490
     },
     {
       "symbol": "FIL-SWAP-USDT",
@@ -223,8 +223,8 @@
         "atr14": 0.0009571429
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 13982211.83,
-      "data_age_seconds": 465
+      "quote_volume_24h": 13980096.38,
+      "data_age_seconds": 491
     },
     {
       "symbol": "QNT-SWAP-USDT",
@@ -247,8 +247,8 @@
         "atr14": 0.3
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 10404583.45,
-      "data_age_seconds": 466
+      "quote_volume_24h": 10402934.43,
+      "data_age_seconds": 491
     },
     {
       "symbol": "TAO-SWAP-USDT",
@@ -271,8 +271,8 @@
         "atr14": 0.4035714286
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 7696196.94,
-      "data_age_seconds": 466
+      "quote_volume_24h": 7695420.46,
+      "data_age_seconds": 491
     },
     {
       "symbol": "TRUMP-SWAP-USDT",
@@ -295,8 +295,8 @@
         "atr14": 0.0020571429
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 8106470.93,
-      "data_age_seconds": 466
+      "quote_volume_24h": 8104860.85,
+      "data_age_seconds": 491
     },
     {
       "symbol": "LDO-SWAP-USDT",
@@ -319,8 +319,8 @@
         "atr14": 0.0006214286
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 6099358.68,
-      "data_age_seconds": 466
+      "quote_volume_24h": 6084009.11,
+      "data_age_seconds": 492
     },
     {
       "symbol": "ZEC-SWAP-USDT",
@@ -343,8 +343,8 @@
         "atr14": 2.0264285714
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 37816086.82,
-      "data_age_seconds": 464
+      "quote_volume_24h": 37846692.15,
+      "data_age_seconds": 490
     },
     {
       "symbol": "XRP-SWAP-USDT",
@@ -367,8 +367,8 @@
         "atr14": 0.0024071429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 283002765.01,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 282785125.73,
+      "data_age_seconds": 1089
     },
     {
       "symbol": "XMR-SWAP-USDT",
@@ -391,8 +391,8 @@
         "atr14": 1.1471428571
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 5913426.71,
-      "data_age_seconds": 466
+      "quote_volume_24h": 5911040.17,
+      "data_age_seconds": 492
     },
     {
       "symbol": "BNB-SWAP-USDT",
@@ -415,8 +415,8 @@
         "atr14": 1.4071428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 73642336.14,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 73685874.08,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "DOGE-SWAP-USDT",
@@ -439,8 +439,8 @@
         "atr14": 0.0001514286
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 81835555.36,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 81814106.72,
+      "data_age_seconds": 1089
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
@@ -463,8 +463,8 @@
         "atr14": 8.9286e-06
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 6178823.53,
-      "data_age_seconds": 466
+      "quote_volume_24h": 6176090.99,
+      "data_age_seconds": 492
     },
     {
       "symbol": "PAXG-SWAP-USDT",
@@ -487,8 +487,8 @@
         "atr14": 12.4464285714
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 5899776.01,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 5899552.64,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "SOL-SWAP-USDT",
@@ -511,8 +511,8 @@
         "atr14": 0.1907142857
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 832555025.98,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 831715323.44,
+      "data_age_seconds": 1089
     },
     {
       "symbol": "NEAR-SWAP-USDT",
@@ -535,8 +535,8 @@
         "atr14": 0.0078571429
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 21508461.14,
-      "data_age_seconds": 465
+      "quote_volume_24h": 21509265.95,
+      "data_age_seconds": 491
     },
     {
       "symbol": "AVAX-SWAP-USDT",
@@ -559,8 +559,8 @@
         "atr14": 0.0212142857
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 30893224.63,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 30887661.44,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "ADA-SWAP-USDT",
@@ -583,8 +583,8 @@
         "atr14": 0.0004714286
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 48329630.98,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 48355818.45,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "BTC-SWAP-USDT",
@@ -607,8 +607,8 @@
         "atr14": 166.6357142857
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 5662497966.55,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 5661016260.57,
+      "data_age_seconds": 1089
     },
     {
       "symbol": "NMR-SWAP-USDT",
@@ -631,8 +631,8 @@
         "atr14": 0.0344285714
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 11828794.98,
-      "data_age_seconds": 465
+      "quote_volume_24h": 11821170.65,
+      "data_age_seconds": 491
     },
     {
       "symbol": "UNI-SWAP-USDT",
@@ -655,8 +655,8 @@
         "atr14": 0.0153571429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 9374589.72,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 9355402.69,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "JASMY-SWAP-USDT",
@@ -679,8 +679,8 @@
         "atr14": 1.06429e-05
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 20673831.65,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 20656296.99,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "AAVE-SWAP-USDT",
@@ -703,8 +703,8 @@
         "atr14": 0.3578571429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 29114409.71,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 29115731.93,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "FIL-SWAP-USDT",
@@ -727,8 +727,8 @@
         "atr14": 0.0017214286
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 13982211.83,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 13980096.38,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "TAO-SWAP-USDT",
@@ -751,8 +751,8 @@
         "atr14": 0.6521428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 7696196.94,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 7695420.46,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "QNT-SWAP-USDT",
@@ -775,8 +775,8 @@
         "atr14": 0.49
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 10404583.45,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 10402934.43,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "ETH-SWAP-USDT",
@@ -799,8 +799,8 @@
         "atr14": 6.2042857143
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 4104025968.56,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 4104320285.13,
+      "data_age_seconds": 1089
     },
     {
       "symbol": "1000PEPE-SWAP-USDT",
@@ -823,8 +823,8 @@
         "atr14": 1.765e-05
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 22135747.59,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 22114005.95,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "TRUMP-SWAP-USDT",
@@ -847,8 +847,8 @@
         "atr14": 0.0036357143
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 8106470.93,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 8104860.85,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "LTC-SWAP-USDT",
@@ -871,8 +871,8 @@
         "atr14": 0.205
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 9026778.26,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 9005951.2,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "WLD-SWAP-USDT",
@@ -895,8 +895,8 @@
         "atr14": 0.0013071429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 25312378.14,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 25304611.22,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "NOT-SWAP-USDT",
@@ -919,8 +919,8 @@
         "atr14": 1.65e-06
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 50092236.93,
-      "data_age_seconds": 464
+      "quote_volume_24h": 50061510.6,
+      "data_age_seconds": 490
     },
     {
       "symbol": "BTW-SWAP-USDT",
@@ -943,8 +943,8 @@
         "atr14": 0.0208285714
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 14082245.04,
-      "data_age_seconds": 465
+      "quote_volume_24h": 14073460.46,
+      "data_age_seconds": 491
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
@@ -967,8 +967,8 @@
         "atr14": 1.59286e-05
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 6178823.53,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 6176090.99,
+      "data_age_seconds": 1092
     },
     {
       "symbol": "XMR-SWAP-USDT",
@@ -991,8 +991,8 @@
         "atr14": 2.2021428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 5913426.71,
-      "data_age_seconds": 1067
+      "quote_volume_24h": 5911040.17,
+      "data_age_seconds": 1092
     },
     {
       "symbol": "1000FLOKI-SWAP-USDT",
@@ -1015,8 +1015,8 @@
         "atr14": 9.92857e-05
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 5843508.9,
-      "data_age_seconds": 466
+      "quote_volume_24h": 5842358.17,
+      "data_age_seconds": 492
     },
     {
       "symbol": "NMR-SWAP-USDT",
@@ -1039,8 +1039,8 @@
         "atr14": 0.0631428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 11828794.98,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 11821170.65,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "EGLD-SWAP-USDT",
@@ -1063,8 +1063,8 @@
         "atr14": 0.019
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 36417405.45,
-      "data_age_seconds": 464
+      "quote_volume_24h": 36413392.15,
+      "data_age_seconds": 490
     },
     {
       "symbol": "PAXG-SWAP-USDT",
@@ -1087,8 +1087,8 @@
         "atr14": 29.345
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 5899776.01,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 5899552.64,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "LDO-SWAP-USDT",
@@ -1111,8 +1111,8 @@
         "atr14": 0.0017
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 6099358.68,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 6084009.11,
+      "data_age_seconds": 1092
     },
     {
       "symbol": "BNB-SWAP-USDT",
@@ -1135,8 +1135,8 @@
         "atr14": 3.78
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 73642336.14,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 73685874.08,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "AKE-SWAP-USDT",
@@ -1159,8 +1159,8 @@
         "atr14": 4.9643e-06
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 9384712.3,
-      "data_age_seconds": 466
+      "quote_volume_24h": 9384337.93,
+      "data_age_seconds": 491
     },
     {
       "symbol": "SOL-SWAP-USDT",
@@ -1183,8 +1183,8 @@
         "atr14": 0.56
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 832555025.98,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 831715323.44,
+      "data_age_seconds": 3789
     },
     {
       "symbol": "LINK-SWAP-USDT",
@@ -1207,8 +1207,8 @@
         "atr14": 0.0805714286
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 5470510.59,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 5470038.1,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "BTC-SWAP-USDT",
@@ -1231,8 +1231,8 @@
         "atr14": 475.4071428571
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 5662497966.55,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 5661016260.57,
+      "data_age_seconds": 3789
     },
     {
       "symbol": "BLESS-SWAP-USDT",
@@ -1255,8 +1255,8 @@
         "atr14": 0.0001037143
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 33799388.2,
-      "data_age_seconds": 464
+      "quote_volume_24h": 33797539.79,
+      "data_age_seconds": 490
     },
     {
       "symbol": "NOT-SWAP-USDT",
@@ -1279,8 +1279,8 @@
         "atr14": 3.0143e-06
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 50092236.93,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 50061510.6,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "PIEVERSE-SWAP-USDT",
@@ -1303,8 +1303,8 @@
         "atr14": 0.0482428571
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 16728568.52,
-      "data_age_seconds": 465
+      "quote_volume_24h": 16723319.08,
+      "data_age_seconds": 491
     },
     {
       "symbol": "STRK-SWAP-USDT",
@@ -1327,8 +1327,8 @@
         "atr14": 0.0004742857
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 10457459.91,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 10446157.94,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "QNT-SWAP-USDT",
@@ -1351,8 +1351,8 @@
         "atr14": 1.3842857143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 10404583.45,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 10402934.43,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "INIT-SWAP-USDT",
@@ -1375,8 +1375,8 @@
         "atr14": 0.003085
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 37439272.43,
-      "data_age_seconds": 464
+      "quote_volume_24h": 37373191.04,
+      "data_age_seconds": 490
     },
     {
       "symbol": "SIREN-SWAP-USDT",
@@ -1399,8 +1399,8 @@
         "atr14": 0.0001328571
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 7663603.63,
-      "data_age_seconds": 466
+      "quote_volume_24h": 7663093.46,
+      "data_age_seconds": 492
     },
     {
       "symbol": "APT-SWAP-USDT",
@@ -1423,8 +1423,8 @@
         "atr14": 0.0041928571
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 6226781.48,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 6225365.72,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "ZEC-SWAP-USDT",
@@ -1447,8 +1447,8 @@
         "atr14": 8.1592857143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 37816086.82,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 37846692.15,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "BTW-SWAP-USDT",
@@ -1471,8 +1471,8 @@
         "atr14": 0.0445071429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 14082245.04,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 14073460.46,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
@@ -1495,8 +1495,8 @@
         "atr14": 3.39286e-05
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 6178823.53,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 6176090.99,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "NEAR-SWAP-USDT",
@@ -1519,8 +1519,8 @@
         "atr14": 0.0299285714
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 21508461.14,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 21509265.95,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "POWER-SWAP-USDT",
@@ -1543,8 +1543,8 @@
         "atr14": 0.0016457143
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 11956132.05,
-      "data_age_seconds": 465
+      "quote_volume_24h": 11933816.6,
+      "data_age_seconds": 491
     },
     {
       "symbol": "LDO-SWAP-USDT",
@@ -1567,8 +1567,8 @@
         "atr14": 0.0028857143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 6099358.68,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 6084009.11,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "EGLD-SWAP-USDT",
@@ -1591,8 +1591,8 @@
         "atr14": 0.0353571429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 36417405.45,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 36413392.15,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "FRAX-SWAP-USDT",
@@ -1615,8 +1615,8 @@
         "atr14": 0.0047571429
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 22263796.93,
-      "data_age_seconds": 465
+      "quote_volume_24h": 22264579.51,
+      "data_age_seconds": 491
     },
     {
       "symbol": "WLD-SWAP-USDT",
@@ -1639,8 +1639,8 @@
         "atr14": 0.0038071429
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 25312378.14,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 25304611.22,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "SIREN-SWAP-USDT",
@@ -1663,8 +1663,8 @@
         "atr14": 0.0001978571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 7663603.63,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 7663093.46,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "CLO-SWAP-USDT",
@@ -1687,8 +1687,8 @@
         "atr14": 0.00078
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 10705900.76,
-      "data_age_seconds": 465
+      "quote_volume_24h": 10679754.58,
+      "data_age_seconds": 491
     },
     {
       "symbol": "BNB-SWAP-USDT",
@@ -1711,8 +1711,8 @@
         "atr14": 8.1485714286
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 73642336.14,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 73685874.08,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "PIEVERSE-SWAP-USDT",
@@ -1735,8 +1735,8 @@
         "atr14": 0.0802428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 16728568.52,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 16723319.08,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "EDEN-SWAP-USDT",
@@ -1759,8 +1759,8 @@
         "atr14": 0.00132
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 12340894.1,
-      "data_age_seconds": 465
+      "quote_volume_24h": 12341214.42,
+      "data_age_seconds": 491
     },
     {
       "symbol": "AVAX-SWAP-USDT",
@@ -1783,8 +1783,8 @@
         "atr14": 0.1192142857
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 30893224.63,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 30887661.44,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "NMR-SWAP-USDT",
@@ -1807,8 +1807,8 @@
         "atr14": 0.2079285714
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 11828794.98,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 11821170.65,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "LINK-SWAP-USDT",
@@ -1831,8 +1831,8 @@
         "atr14": 0.1845
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 5470510.59,
-      "data_age_seconds": 18167
+      "quote_volume_24h": 5470038.1,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "LISTA-SWAP-USDT",
@@ -1855,8 +1855,8 @@
         "atr14": 0.0029592857
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 9091155.58,
-      "data_age_seconds": 466
+      "quote_volume_24h": 9111927.56,
+      "data_age_seconds": 491
     },
     {
       "symbol": "SOL-SWAP-USDT",
@@ -1879,8 +1879,8 @@
         "atr14": 1.3714285714
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 832555025.98,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 831715323.44,
+      "data_age_seconds": 18189
     },
     {
       "symbol": "BTC-SWAP-USDT",
@@ -1903,8 +1903,8 @@
         "atr14": 1123.5214285714
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 5662497966.55,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 5661016260.57,
+      "data_age_seconds": 18189
     },
     {
       "symbol": "LTC-SWAP-USDT",
@@ -1927,8 +1927,8 @@
         "atr14": 1.0442857143
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 9026778.26,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 9005951.2,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "AAVE-SWAP-USDT",
@@ -1951,8 +1951,8 @@
         "atr14": 2.3942857143
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 29114409.71,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 29115731.93,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "UNI-SWAP-USDT",
@@ -1975,8 +1975,8 @@
         "atr14": 0.1053571429
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 9374589.72,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 9355402.69,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "O1-SWAP-USDT",
@@ -1999,8 +1999,8 @@
         "atr14": 0.0204571429
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 27181590.17,
-      "data_age_seconds": 465
+      "quote_volume_24h": 27157634.55,
+      "data_age_seconds": 490
     },
     {
       "symbol": "INIT-SWAP-USDT",
@@ -2023,8 +2023,8 @@
         "atr14": 0.00706
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 37439272.43,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 37373191.04,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "FRAX-SWAP-USDT",
@@ -2047,8 +2047,8 @@
         "atr14": 0.0089857143
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 22263796.93,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 22264574.24,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "TAO-SWAP-USDT",
@@ -2071,8 +2071,8 @@
         "atr14": 4.4778571429
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 7696196.94,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 7695420.46,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
@@ -2095,8 +2095,8 @@
         "atr14": 7.57143e-05
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 6178823.53,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 6176090.99,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "BLESS-SWAP-USDT",
@@ -2119,8 +2119,8 @@
         "atr14": 0.0002828571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 33799388.2,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 33797539.79,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "FIGHT-SWAP-USDT",
@@ -2143,8 +2143,8 @@
         "atr14": 0.0010663571
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 6396820.82,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 6394057.83,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "LDO-SWAP-USDT",
@@ -2167,8 +2167,8 @@
         "atr14": 0.0061214286
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 6099358.68,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 6084009.11,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "NEAR-SWAP-USDT",
@@ -2191,8 +2191,8 @@
         "atr14": 0.0670714286
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 21508461.14,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 21509265.95,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "HYPE-SWAP-USDT",
@@ -2215,8 +2215,8 @@
         "atr14": 1.9046428571
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 56343065.56,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 56304329.96,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "BTW-SWAP-USDT",
@@ -2239,8 +2239,8 @@
         "atr14": 0.1166714286
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 14082245.04,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 14073460.46,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "CAPAPP-SWAP-USDT",
@@ -2263,8 +2263,8 @@
         "atr14": 0.0032842857
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 20049640.55,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 20044814.42,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "1000PEPE-SWAP-USDT",
@@ -2287,8 +2287,8 @@
         "atr14": 0.0001329643
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 22135747.59,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 22114005.95,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "FIL-SWAP-USDT",
@@ -2311,8 +2311,8 @@
         "atr14": 0.01505
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 13982211.83,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 13980096.38,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "ZEC-SWAP-USDT",
@@ -2335,8 +2335,8 @@
         "atr14": 23.3628571429
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 37816086.82,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 37846692.15,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "ENA-SWAP-USDT",
@@ -2359,8 +2359,8 @@
         "atr14": 0.0042092857
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 22982588.69,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 22920316.55,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "EDEN-SWAP-USDT",
@@ -2383,8 +2383,8 @@
         "atr14": 0.0025764286
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 12340894.1,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 12341214.42,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "CLO-SWAP-USDT",
@@ -2407,8 +2407,8 @@
         "atr14": 0.0016478571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 10705900.76,
-      "data_age_seconds": 1066
+      "quote_volume_24h": 10679754.58,
+      "data_age_seconds": 1091
     },
     {
       "symbol": "XMR-SWAP-USDT",
@@ -2431,8 +2431,8 @@
         "atr14": 13.9814285714
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 5913426.71,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 5911040.17,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "RIVER-SWAP-USDT",
@@ -2455,8 +2455,8 @@
         "atr14": 0.0444428571
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 24545436.99,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 24542808.48,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "AKE-SWAP-USDT",
@@ -2479,8 +2479,8 @@
         "atr14": 2.705e-05
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 9384712.3,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 9384337.93,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "WLD-SWAP-USDT",
@@ -2503,8 +2503,8 @@
         "atr14": 0.0105357143
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 25312378.14,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 25304611.22,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "POWER-SWAP-USDT",
@@ -2527,8 +2527,8 @@
         "atr14": 0.0058071429
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 11956132.05,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 11933816.6,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "EGLD-SWAP-USDT",
@@ -2551,8 +2551,8 @@
         "atr14": 0.1175
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 36417405.45,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 36413392.15,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "INIT-SWAP-USDT",
@@ -2575,8 +2575,8 @@
         "atr14": 0.0128792857
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 37439272.43,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 37373191.04,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "STRK-SWAP-USDT",
@@ -2599,8 +2599,8 @@
         "atr14": 0.0020642857
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 10457459.91,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 10446157.94,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "1000FLOKI-SWAP-USDT",
@@ -2623,8 +2623,8 @@
         "atr14": 0.0009671429
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 5843508.9,
-      "data_age_seconds": 18167
+      "quote_volume_24h": 5842358.17,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "PIEVERSE-SWAP-USDT",
@@ -2647,8 +2647,8 @@
         "atr14": 0.2794214286
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 16728568.52,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 16723319.08,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "O1-SWAP-USDT",
@@ -2671,8 +2671,8 @@
         "atr14": 0.0548071429
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 27181590.17,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 27157634.55,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "SIREN-SWAP-USDT",
@@ -2695,8 +2695,8 @@
         "atr14": 0.0008357143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 7663603.63,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 7663093.46,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "CLO-SWAP-USDT",
@@ -2719,8 +2719,8 @@
         "atr14": 0.0032828571
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 10705900.76,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 10679754.58,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "JELLYJELLY-SWAP-USDT",
@@ -2743,8 +2743,8 @@
         "atr14": 0.0054478571
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 6166880.56,
-      "data_age_seconds": 18166
+      "quote_volume_24h": 6168163.2,
+      "data_age_seconds": 18192
     },
     {
       "symbol": "RIVER-SWAP-USDT",
@@ -2767,8 +2767,8 @@
         "atr14": 0.0807785714
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 24545436.99,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 24542808.48,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "EDEN-SWAP-USDT",
@@ -2791,8 +2791,8 @@
         "atr14": 0.0072807143
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 12340894.1,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 12341214.42,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "BLESS-SWAP-USDT",
@@ -2815,8 +2815,8 @@
         "atr14": 0.0012549286
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 33799388.2,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 33797539.79,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "O1-SWAP-USDT",
@@ -2839,8 +2839,8 @@
         "atr14": 0.0991
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 27181590.17,
-      "data_age_seconds": 3764
+      "quote_volume_24h": 27157634.55,
+      "data_age_seconds": 3790
     },
     {
       "symbol": "NOT-SWAP-USDT",
@@ -2863,8 +2863,8 @@
         "atr14": 4.22786e-05
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 50092236.93,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 50061510.6,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "FRAX-SWAP-USDT",
@@ -2887,8 +2887,8 @@
         "atr14": 0.0479642857
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 22263796.93,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 22264579.51,
+      "data_age_seconds": 18191
     },
     {
       "symbol": "APT-SWAP-USDT",
@@ -2911,8 +2911,8 @@
         "atr14": 0.0008714286
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 6226781.48,
-      "data_age_seconds": 466
+      "quote_volume_24h": 6225365.72,
+      "data_age_seconds": 492
     },
     {
       "symbol": "HYPE-SWAP-USDT",
@@ -2935,8 +2935,8 @@
         "atr14": 0.2689285714
       },
       "candle_open_time": 1797598500000,
-      "quote_volume_24h": 56343065.56,
-      "data_age_seconds": 464
+      "quote_volume_24h": 56304329.96,
+      "data_age_seconds": 490
     },
     {
       "symbol": "HYPE-SWAP-USDT",
@@ -2959,8 +2959,8 @@
         "atr14": 0.3531428571
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 56343065.56,
-      "data_age_seconds": 1064
+      "quote_volume_24h": 56304329.96,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "ENA-SWAP-USDT",
@@ -2983,8 +2983,8 @@
         "atr14": 0.000645
       },
       "candle_open_time": 1797597900000,
-      "quote_volume_24h": 22982588.69,
-      "data_age_seconds": 1065
+      "quote_volume_24h": 22920316.55,
+      "data_age_seconds": 1090
     },
     {
       "symbol": "SUI-SWAP-USDT",
@@ -3007,8 +3007,8 @@
         "atr14": 0.0063357143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 11588865.23,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 11586748.12,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "TRUMP-SWAP-USDT",
@@ -3031,8 +3031,8 @@
         "atr14": 0.0114214286
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 8106470.93,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 8104860.85,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "ENA-SWAP-USDT",
@@ -3055,8 +3055,8 @@
         "atr14": 0.0018571429
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 22982588.69,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 22920316.55,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "CAPAPP-SWAP-USDT",
@@ -3079,8 +3079,8 @@
         "atr14": 0.0037092857
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 20049640.55,
-      "data_age_seconds": 3765
+      "quote_volume_24h": 20044814.42,
+      "data_age_seconds": 3791
     },
     {
       "symbol": "JELLYJELLY-SWAP-USDT",
@@ -3103,8 +3103,8 @@
         "atr14": 0.0027385714
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 6166880.56,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 6168163.2,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "1000FLOKI-SWAP-USDT",
@@ -3127,8 +3127,8 @@
         "atr14": 0.0007407143
       },
       "candle_open_time": 1797595200000,
-      "quote_volume_24h": 5843508.9,
-      "data_age_seconds": 3766
+      "quote_volume_24h": 5842358.17,
+      "data_age_seconds": 3792
     },
     {
       "symbol": "INIT-SWAP-USDT",
@@ -3151,8 +3151,8 @@
         "atr14": 0.021155
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 37439272.43,
-      "data_age_seconds": 18164
+      "quote_volume_24h": 37373191.04,
+      "data_age_seconds": 18190
     },
     {
       "symbol": "CAPAPP-SWAP-USDT",
@@ -3175,8 +3175,8 @@
         "atr14": 0.0096278571
       },
       "candle_open_time": 1797580800000,
-      "quote_volume_24h": 20049640.55,
-      "data_age_seconds": 18165
+      "quote_volume_24h": 20044814.42,
+      "data_age_seconds": 18191
     }
   ],
   "interval_status": {
