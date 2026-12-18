@@ -85,7 +85,53 @@ def classify(title: str, source: str) -> dict | None:
         source.endswith(domain) for domain in TRUSTED
     )
     impact = min(5, 1 + min(2, e_hits + p_hits - 1) + int(impact_hits > 0) + int(trusted))
-    return {"category": category, "impact": impact}
+    title_norm = " ".join("".join(ch.lower() if ch.isalnum() else " " for ch in title).split())
+    generic_crypto_terms = ("crypto", "cryptocurrency", "digital asset", "stablecoin")
+    tags = set()
+    # Broad macro and geopolitical shocks are relevant to the overall crypto complex.
+    if e_hits or any(term in text for term in ("sanctions", "tariff", "war ", "invasion", "missile", "oil", "hormuz")):
+        tags.update(("CRYPTO", "BTC", "ALTCOIN"))
+    if any(term in text for term in generic_crypto_terms):
+        tags.add("CRYPTO")
+    if "bitcoin" in text or " btc" in f" {text}":
+        tags.add("BTC")
+    if "ethereum" in text or " ether" in f" {text}":
+        tags.add("ETH")
+    if any(term in text for term in ("altcoin", "solana", "sol ", "xrp", "dogecoin", "memecoin")):
+        tags.add("ALTCOIN")
+    if any(term in text for term in ("oil", "opec", "strait of hormuz", "energy supply")):
+        tags.add("OIL")
+    if any(term in text for term in ("federal reserve", "fed ", "dollar", "treasury", "interest rate", "cpi", "pce")):
+        tags.add("USD")
+    if not tags:
+        tags.add("CRYPTO")
+    event_type = (
+        "GEOPOLITICAL_CONFLICT" if category == "GEOPOLITICAL" else
+        "MONETARY_POLICY" if any(x in text for x in ("fomc", "central bank", "interest rate", "rate decision")) else
+        "INFLATION" if any(x in text for x in ("inflation", "cpi", "pce", "consumer price", "producer price")) else
+        "EMPLOYMENT" if any(x in text for x in ("payroll", "jobs report", "unemployment", "employment situation")) else
+        "SANCTIONS" if "sanction" in text else
+        "TRADE_POLICY" if any(x in text for x in ("tariff", "trade war", "trade policy")) else
+        "CRYPTO_REGULATION" if any(x in text for x in ("crypto regulation", "crypto ban", "sec approves", "etf approval")) else
+        "CRYPTO_INFRASTRUCTURE" if any(x in text for x in ("exchange hack", "exchange hacked", "bankruptcy", "stablecoin")) else
+        "BANKING_CREDIT" if any(x in text for x in ("bank failure", "bank collapse", "default", "debt ceiling", "liquidity crisis")) else
+        "ELECTION" if "election" in text else "GENERAL"
+    )
+    region = (
+        "IRAN_MIDDLE_EAST" if any(x in text for x in ("iran", "israel", "hormuz", "gaza", "lebanon", "yemen")) else
+        "US" if any(x in text for x in ("federal reserve", "white house", "congress", "sec ", "treasury", "united states")) else
+        "EUROPE" if any(x in text for x in ("european central bank", "ecb", "european union", "eurozone")) else
+        "CHINA_EAST_ASIA" if any(x in text for x in ("china", "taiwan", "beijing", "south china sea")) else "GLOBAL"
+    )
+    reliability = 1.0 if source.endswith((".gov", ".int")) else (0.9 if trusted else 0.55)
+    confidence = min(0.98, 0.35 + 0.12 * min(3, e_hits + p_hits) + 0.18 * reliability)
+    story_key = hashlib.sha256(title_norm.encode()).hexdigest()[:20]
+    return {
+        "category": category, "impact": impact, "event_type": event_type,
+        "asset_tags": sorted(tags), "region": region, "source_reliability": round(reliability, 2),
+        "classification_confidence": round(confidence, 2), "story_key": story_key,
+        "corroboration_count": 1,
+    }
 
 
 def _parse_article(title: str, link: str, source: str, stamp: str, source_provider: str) -> dict | None:
@@ -113,6 +159,13 @@ def _parse_article(title: str, link: str, source: str, stamp: str, source_provid
         "source": source, "category": labels["category"],
         "impact": labels["impact"], "published_at": published,
         "collection_source": source_provider,
+        "event_type": labels["event_type"],
+        "asset_tags": labels["asset_tags"],
+        "region": labels["region"],
+        "source_reliability": labels["source_reliability"],
+        "classification_confidence": labels["classification_confidence"],
+        "story_key": labels["story_key"],
+        "corroboration_count": labels["corroboration_count"],
         "timestamp_semantics": "publisher/GDELT publication-time proxy; not verified event occurrence time",
     }
 
@@ -289,6 +342,14 @@ def main() -> None:
     for item in fresh:
         merged[item["id"]] = item
     events = sorted(merged.values(), key=lambda item: int(item["published_at"]))
+    # Count independent publishers reporting the same normalized headline.
+    source_groups: dict[str, set[str]] = {}
+    for item in events:
+        key = str(item.get("story_key") or item["id"])
+        source_groups.setdefault(key, set()).add(str(item.get("source") or ""))
+    for item in events:
+        key = str(item.get("story_key") or item["id"])
+        item["corroboration_count"] = max(1, len(source_groups.get(key, set())))
     # Bound repository and handset payload size without silently fabricating missing data.
     events = events[-3000:]
     archive_text = "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n"
