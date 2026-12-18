@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/nova-project-2026/-nova-market-data/main/signa
 
 ## NOVA cloud news feed
 
-The `news-feed.yml` GitHub Actions workflow collects public GDELT DOC 2.0 headlines every 10 minutes, classifies economic, political and geopolitical headlines, deduplicates them and publishes:
+The `news-feed.yml` GitHub Actions workflow collects public GDELT DOC 2.0 headlines every 10 minutes, falls back to Google News RSS when GDELT rate-limits, classifies economic, political and geopolitical headlines, deduplicates them and publishes:
 
 - `news/events.json`: compact client feed with event timestamps and verified collection-coverage boundaries.
 - `news/events.jsonl`: rolling 14-day event archive.
