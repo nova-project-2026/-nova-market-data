@@ -1,0 +1,25 @@
+name: NOVA news feed tests
+on:
+  push:
+    branches: [nova-news-v2-event-enrichment]
+    paths:
+      - "news_feed.py"
+      - "test_news_feed.py"
+      - ".github/workflows/news-feed-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "news_feed.py"
+      - "test_news_feed.py"
+      - ".github/workflows/news-feed-tests.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v test_news_feed.py
