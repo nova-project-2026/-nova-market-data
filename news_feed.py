@@ -12,6 +12,7 @@ import os
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -76,7 +77,36 @@ def classify(title: str, source: str) -> dict | None:
     return {"category": category, "impact": impact}
 
 
-def fetch_articles() -> list[dict]:
+def _parse_article(title: str, link: str, source: str, stamp: str, source_provider: str) -> dict | None:
+    title = title.strip()
+    link = link.strip()
+    source = source.strip().lower()
+    if not title or not link or not source:
+        return None
+    try:
+        if stamp.endswith("Z") and "T" in stamp and len(stamp) == 16:
+            published = int(datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(
+                tzinfo=timezone.utc
+            ).timestamp() * 1000)
+        else:
+            from email.utils import parsedate_to_datetime
+            published = int(parsedate_to_datetime(stamp).timestamp() * 1000)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    labels = classify(title, source)
+    if not labels:
+        return None
+    event_id = hashlib.sha256(f"{link}|{published}".encode()).hexdigest()[:24]
+    return {
+        "id": event_id, "title": title[:400], "url": link,
+        "source": source, "category": labels["category"],
+        "impact": labels["impact"], "published_at": published,
+        "collection_source": source_provider,
+        "timestamp_semantics": "publisher/GDELT publication-time proxy; not verified event occurrence time",
+    }
+
+
+def _fetch_gdelt() -> list[dict]:
     params = urllib.parse.urlencode({
         "query": QUERY, "mode": "ArtList", "format": "json",
         "maxrecords": "100", "timespan": "24h", "sort": "DateDesc",
@@ -84,50 +114,70 @@ def fetch_articles() -> list[dict]:
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + params
     request = urllib.request.Request(url, headers={"User-Agent": "NOVA-AI-Trader-NewsFeed/1.0"})
     payload = None
-    last_error = None
     for attempt in range(4):
         try:
             with urllib.request.urlopen(request, timeout=25) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             break
-        except Exception as exc:
-            last_error = exc
+        except Exception:
             if attempt == 3:
                 raise
             time.sleep(8 * (2 ** attempt))
-    if payload is None:
-        raise RuntimeError(f"GDELT fetch failed: {last_error}")
     if not isinstance(payload.get("articles"), list):
         raise RuntimeError("GDELT response has no articles array")
     result = []
     for article in payload["articles"]:
-        title = str(article.get("title") or "").strip()
-        link = str(article.get("url") or "").strip()
-        source = str(article.get("domain") or "").strip().lower()
-        stamp = str(article.get("seendate") or "")
-        if not title or not link or not source:
-            continue
-        try:
-            published = int(datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(
-                tzinfo=timezone.utc
-            ).timestamp() * 1000)
-        except ValueError:
-            continue
-        labels = classify(title, source)
-        if not labels:
-            continue
-        event_id = hashlib.sha256(f"{link}|{published}".encode()).hexdigest()[:24]
-        result.append({
-            "id": event_id, "title": title[:400], "url": link,
-            "source": source, "category": labels["category"],
-            "impact": labels["impact"], "published_at": published,
-            "timestamp_semantics": "GDELT seendate publication/index-time proxy; not verified event occurrence time",
-        })
+        item = _parse_article(
+            str(article.get("title") or ""), str(article.get("url") or ""),
+            str(article.get("domain") or ""), str(article.get("seendate") or ""),
+            "GDELT DOC 2.0"
+        )
+        if item:
+            result.append(item)
     return result
 
 
+def _fetch_google_news_rss() -> list[dict]:
+    params = urllib.parse.urlencode({
+        "q": QUERY + " when:1d", "hl": "en-US", "gl": "US", "ceid": "US:en"
+    })
+    url = "https://news.google.com/rss/search?" + params
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 NOVA-AI-Trader-NewsFeed/1.0"
+    })
+    with urllib.request.urlopen(request, timeout=25) as response:
+        root = ET.fromstring(response.read())
+    result = []
+    for node in root.findall("./channel/item"):
+        source_node = node.find("source")
+        source = ""
+        if source_node is not None:
+            source = source_node.attrib.get("url", "") or (source_node.text or "")
+        if source.startswith("http"):
+            source = urllib.parse.urlparse(source).netloc
+        item = _parse_article(
+            node.findtext("title", ""), node.findtext("link", ""),
+            source or "news.google.com", node.findtext("pubDate", ""),
+            "Google News RSS fallback"
+        )
+        if item:
+            result.append(item)
+    return result
+
+
+def fetch_articles() -> tuple[list[dict], str]:
+    try:
+        return _fetch_gdelt(), "GDELT DOC 2.0"
+    except Exception as gdelt_error:
+        print(f"GDELT unavailable ({gdelt_error}); trying Google News RSS fallback.")
+        try:
+            return _fetch_google_news_rss(), "Google News RSS fallback"
+        except Exception as rss_error:
+            raise RuntimeError(f"Both news sources failed: GDELT={gdelt_error}; RSS={rss_error}")
+
 def main() -> None:
     NEWS_DIR.mkdir(parents=True, exist_ok=True)
+    now = int(time.time() * 1000)
     existing = []
     if ARCHIVE.exists():
         for line in ARCHIVE.read_text(encoding="utf-8").splitlines():
@@ -137,7 +187,7 @@ def main() -> None:
                     existing.append(item)
             except (ValueError, TypeError, json.JSONDecodeError):
                 continue
-    fresh = fetch_articles()
+    fresh, provider = fetch_articles()
     now = int(time.time() * 1000)
     previous_state = {}
     if STATE.exists():
@@ -161,7 +211,7 @@ def main() -> None:
     ARCHIVE.write_text(archive_text, encoding="utf-8")
     feed = {
         "schema_version": 1,
-        "provider": "GDELT DOC 2.0",
+        "provider": provider,
         "generated_at": now,
         "coverage_start": coverage_start,
         "coverage_end": now,
