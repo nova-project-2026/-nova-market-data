@@ -1,0 +1,28 @@
+import unittest
+from news_feed import classify
+
+
+class NewsFeedClassifierTests(unittest.TestCase):
+    def test_high_impact_macro(self):
+        item = classify("Federal Reserve announces emergency rate decision", "reuters.com")
+        self.assertIsNotNone(item)
+        self.assertEqual(item["category"], "ECONOMIC")
+        self.assertGreaterEqual(item["impact"], 3)
+
+    def test_geopolitical_event(self):
+        item = classify("Military strike reported after escalation", "apnews.com")
+        self.assertIsNotNone(item)
+        self.assertEqual(item["category"], "GEOPOLITICAL")
+        self.assertGreaterEqual(item["impact"], 3)
+
+    def test_crypto_regulation(self):
+        item = classify("SEC announces crypto regulation framework", "sec.gov")
+        self.assertIsNotNone(item)
+        self.assertGreaterEqual(item["impact"], 3)
+
+    def test_unrelated_headline(self):
+        self.assertIsNone(classify("A new smartphone is released", "example.com"))
+
+
+if __name__ == "__main__":
+    unittest.main()
