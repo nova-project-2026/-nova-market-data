@@ -28,6 +28,13 @@ class NewsFeedClassifierTests(unittest.TestCase):
         self.assertEqual(item["event_type"], "CRYPTO_REGULATION")
         self.assertIn("CRYPTO", item["asset_tags"])
 
+    def test_asset_specific_crypto_news_is_not_broadcast_to_all_assets(self):
+        item = classify("Bitcoin ETF rejection by regulator", "reuters.com")
+        self.assertIsNotNone(item)
+        self.assertIn("BTC", item["asset_tags"])
+        self.assertNotIn("CRYPTO", item["asset_tags"])
+        self.assertNotIn("ALTCOIN", item["asset_tags"])
+
     def test_unrelated_headline(self):
         self.assertIsNone(classify("A new smartphone is released", "example.com"))
 
