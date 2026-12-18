@@ -86,12 +86,12 @@ def classify(title: str, source: str) -> dict | None:
     )
     impact = min(5, 1 + min(2, e_hits + p_hits - 1) + int(impact_hits > 0) + int(trusted))
     title_norm = " ".join("".join(ch.lower() if ch.isalnum() else " " for ch in title).split())
-    crypto_terms = ("bitcoin", "btc", "ethereum", "ether", "crypto", "cryptocurrency", "digital asset", "stablecoin", "exchange", "etf")
+    generic_crypto_terms = ("crypto", "cryptocurrency", "digital asset", "stablecoin")
     tags = set()
     # Broad macro and geopolitical shocks are relevant to the overall crypto complex.
     if e_hits or any(term in text for term in ("sanctions", "tariff", "war ", "invasion", "missile", "oil", "hormuz")):
         tags.update(("CRYPTO", "BTC", "ALTCOIN"))
-    if any(term in text for term in crypto_terms):
+    if any(term in text for term in generic_crypto_terms):
         tags.add("CRYPTO")
     if "bitcoin" in text or " btc" in f" {text}":
         tags.add("BTC")
