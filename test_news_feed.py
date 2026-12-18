@@ -23,6 +23,9 @@ class NewsFeedClassifierTests(unittest.TestCase):
     def test_unrelated_headline(self):
         self.assertIsNone(classify("A new smartphone is released", "example.com"))
 
+    def test_historical_war_story_is_not_market_event(self):
+        self.assertIsNone(classify("War Crimes in History - museum archive", "example.com"))
+
 
 if __name__ == "__main__":
     unittest.main()
