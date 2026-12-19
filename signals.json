@@ -1,6 +1,6 @@
 {
   "service": "NOVA read-only Toobit futures scanner",
-  "generated_at": 1797671275041,
+  "generated_at": 1797673842989,
   "intervals": [
     "5m",
     "15m",
@@ -8,352 +8,424 @@
     "4h"
   ],
   "minimum_quality": 75,
-  "signals_count": 126,
+  "signals_count": 115,
   "signals": [
     {
-      "symbol": "AVAX-SWAP-USDT",
-      "direction": "LONG",
+      "symbol": "QNT-SWAP-USDT",
+      "direction": "SHORT",
       "timeframe": "5m",
-      "entry": 6.193,
-      "stop_loss": 6.1703928571,
-      "take_profit_1": 6.2382142857,
-      "take_profit_2": 6.2608214286,
+      "entry": 123.07,
+      "stop_loss": 123.5264285714,
+      "take_profit_1": 122.1571428571,
+      "take_profit_2": 121.7007142857,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.365,
+      "risk_percent": 0.371,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 6.1828326907,
-        "ema50": 6.164723037,
-        "rsi14": 57.98,
-        "atr14": 0.0150714286
+        "ema20": 123.0760440056,
+        "ema50": 123.275900055,
+        "rsi14": 48.17,
+        "atr14": 0.3042857143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 32891259.61,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 9304798.44,
+      "data_age_seconds": 342
     },
     {
       "symbol": "AAVE-SWAP-USDT",
       "direction": "SHORT",
       "timeframe": "5m",
-      "entry": 96.1,
-      "stop_loss": 96.5253571429,
-      "take_profit_1": 95.2492857143,
-      "take_profit_2": 94.8239285714,
+      "entry": 96.17,
+      "stop_loss": 96.53,
+      "take_profit_1": 95.45,
+      "take_profit_2": 95.09,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.443,
+      "risk_percent": 0.374,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 96.2347050349,
-        "ema50": 96.3942660152,
-        "rsi14": 45.89,
-        "atr14": 0.2835714286
+        "ema20": 96.2281668568,
+        "ema50": 96.340711615,
+        "rsi14": 47.47,
+        "atr14": 0.24
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 39934260.02,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 39972019.57,
+      "data_age_seconds": 341
     },
     {
-      "symbol": "SOL-SWAP-USDT",
+      "symbol": "BCH-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 60.33,
-      "stop_loss": 60.0503571429,
-      "take_profit_1": 60.8892857143,
-      "take_profit_2": 61.1689285714,
+      "entry": 187.49,
+      "stop_loss": 186.7667857143,
+      "take_profit_1": 188.9364285714,
+      "take_profit_2": 189.6596428571,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.464,
+      "risk_percent": 0.386,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 60.2917970231,
-        "ema50": 60.1128480398,
-        "rsi14": 53.15,
-        "atr14": 0.1864285714
+        "ema20": 187.4291179305,
+        "ema50": 187.0350681254,
+        "rsi14": 52.01,
+        "atr14": 0.4821428571
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 1040485316.52,
-      "data_age_seconds": 472
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 7092846.17,
+      "data_age_seconds": 342
     },
     {
-      "symbol": "DOGE-SWAP-USDT",
+      "symbol": "LINK-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.05018,
-      "stop_loss": 0.0499442857,
-      "take_profit_1": 0.0506514286,
-      "take_profit_2": 0.0508871429,
+      "entry": 8.011,
+      "stop_loss": 7.9799285714,
+      "take_profit_1": 8.0731428571,
+      "take_profit_2": 8.1042142857,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.47,
+      "risk_percent": 0.388,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0501168579,
-        "ema50": 0.0499032486,
-        "rsi14": 55.76,
-        "atr14": 0.0001571429
+        "ema20": 7.9960415521,
+        "ema50": 7.989128639,
+        "rsi14": 56.31,
+        "atr14": 0.0207142857
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 87784118.68,
-      "data_age_seconds": 472
-    },
-    {
-      "symbol": "BNB-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 455.6,
-      "stop_loss": 453.2728571429,
-      "take_profit_1": 460.2542857143,
-      "take_profit_2": 462.5814285714,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.511,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 454.431162469,
-        "ema50": 450.6914063928,
-        "rsi14": 59.38,
-        "atr14": 1.5514285714
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 77924075.65,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6966659.13,
+      "data_age_seconds": 342
     },
     {
       "symbol": "ADA-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.1356,
-      "stop_loss": 0.1348928571,
-      "take_profit_1": 0.1370142857,
-      "take_profit_2": 0.1377214286,
+      "entry": 0.1357,
+      "stop_loss": 0.1350892857,
+      "take_profit_1": 0.1369214286,
+      "take_profit_2": 0.1375321429,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.521,
+      "risk_percent": 0.45,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.1355203909,
-        "ema50": 0.1352714669,
-        "rsi14": 52.32,
-        "atr14": 0.0004714286
+        "ema20": 0.1356489855,
+        "ema50": 0.1354134687,
+        "rsi14": 52.15,
+        "atr14": 0.0004071429
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 50183651.76,
-      "data_age_seconds": 472
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 48509004.28,
+      "data_age_seconds": 341
     },
     {
       "symbol": "LTC-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 43.35,
-      "stop_loss": 43.1196428571,
-      "take_profit_1": 43.8107142857,
-      "take_profit_2": 44.0410714286,
+      "entry": 43.57,
+      "stop_loss": 43.3610714286,
+      "take_profit_1": 43.9878571429,
+      "take_profit_2": 44.1967857143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.531,
+      "risk_percent": 0.48,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 43.3275527211,
-        "ema50": 43.130060482,
-        "rsi14": 53.88,
-        "atr14": 0.1535714286
+        "ema20": 43.4132498684,
+        "ema50": 43.2314145514,
+        "rsi14": 61.99,
+        "atr14": 0.1392857143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 7919171.96,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 7897010.86,
+      "data_age_seconds": 342
     },
     {
-      "symbol": "ICNT-SWAP-USDT",
+      "symbol": "BNB-SWAP-USDT",
       "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.5269,
-      "stop_loss": 0.5239964286,
-      "take_profit_1": 0.5327071429,
-      "take_profit_2": 0.5356107143,
+      "timeframe": "15m",
+      "entry": 456.1,
+      "stop_loss": 453.8832142857,
+      "take_profit_1": 460.5335714286,
+      "take_profit_2": 462.7503571429,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.551,
+      "risk_percent": 0.486,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.5249601489,
-        "ema50": 0.5246130206,
-        "rsi14": 59.14,
-        "atr14": 0.0019357143
+        "ema20": 454.7715174792,
+        "ema50": 451.2602796112,
+        "rsi14": 60.35,
+        "atr14": 1.4778571429
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 7215983.1,
-      "data_age_seconds": 474
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 77776275.66,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "ZEC-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 679.69,
+      "stop_loss": 683.0842857143,
+      "take_profit_1": 672.9014285714,
+      "take_profit_2": 669.5071428571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.499,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 681.9613044822,
+        "ema50": 682.8447496747,
+        "rsi14": 40.87,
+        "atr14": 2.2628571429
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 36397333.6,
+      "data_age_seconds": 341
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
       "direction": "SHORT",
       "timeframe": "5m",
-      "entry": 0.00284,
-      "stop_loss": 0.0028561786,
-      "take_profit_1": 0.0028076429,
-      "take_profit_2": 0.0027914643,
+      "entry": 0.002844,
+      "stop_loss": 0.0028587857,
+      "take_profit_1": 0.0028144286,
+      "take_profit_2": 0.0027996429,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.57,
+      "risk_percent": 0.52,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0028479608,
-        "ema50": 0.0028480996,
-        "rsi14": 43.58,
-        "atr14": 1.07857e-05
+        "ema20": 0.0028477298,
+        "ema50": 0.0028479841,
+        "rsi14": 46.47,
+        "atr14": 9.8571e-06
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6636284.04,
-      "data_age_seconds": 474
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6534792.55,
+      "data_age_seconds": 342
     },
     {
-      "symbol": "SUI-SWAP-USDT",
-      "direction": "LONG",
+      "symbol": "NEAR-SWAP-USDT",
+      "direction": "SHORT",
       "timeframe": "5m",
-      "entry": 0.6217,
-      "stop_loss": 0.6181107143,
-      "take_profit_1": 0.6288785714,
-      "take_profit_2": 0.6324678571,
+      "entry": 2.429,
+      "stop_loss": 2.4421785714,
+      "take_profit_1": 2.4026428571,
+      "take_profit_2": 2.3894642857,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.577,
+      "risk_percent": 0.543,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.6185389368,
-        "ema50": 0.6150618404,
-        "rsi14": 64.56,
-        "atr14": 0.0023928571
+        "ema20": 2.4348687919,
+        "ema50": 2.4353424306,
+        "rsi14": 43.0,
+        "atr14": 0.0087857143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 15889866.03,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 23133608.68,
+      "data_age_seconds": 341
+    },
+    {
+      "symbol": "CAPAPP-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "5m",
+      "entry": 0.09129,
+      "stop_loss": 0.0907767857,
+      "take_profit_1": 0.0923164286,
+      "take_profit_2": 0.0928296429,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.562,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0909894099,
+        "ema50": 0.090652818,
+        "rsi14": 57.91,
+        "atr14": 0.0003421429
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 5108506.18,
+      "data_age_seconds": 342
     },
     {
       "symbol": "AVAX-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 6.187,
-      "stop_loss": 6.1496071429,
-      "take_profit_1": 6.2617857143,
-      "take_profit_2": 6.2991785714,
+      "entry": 6.182,
+      "stop_loss": 6.146,
+      "take_profit_1": 6.254,
+      "take_profit_2": 6.29,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.604,
+      "risk_percent": 0.582,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 6.1577268392,
-        "ema50": 6.1131119072,
-        "rsi14": 65.55,
-        "atr14": 0.0249285714
+        "ema20": 6.1651714059,
+        "ema50": 6.1214198669,
+        "rsi14": 62.18,
+        "atr14": 0.024
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 32891259.61,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "TAO-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 178.24,
-      "stop_loss": 177.0967857143,
-      "take_profit_1": 180.5264285714,
-      "take_profit_2": 181.6696428571,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.641,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 176.6519349817,
-        "ema50": 174.8804412537,
-        "rsi14": 67.25,
-        "atr14": 0.7621428571
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 11377952.67,
-      "data_age_seconds": 473
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 32543207.15,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "XRP-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.7957,
-      "stop_loss": 0.7904821429,
-      "take_profit_1": 0.8061357143,
-      "take_profit_2": 0.8113535714,
+      "entry": 0.7956,
+      "stop_loss": 0.7905964286,
+      "take_profit_1": 0.8056071429,
+      "take_profit_2": 0.8106107143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.656,
+      "risk_percent": 0.629,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.7938276614,
-        "ema50": 0.7863700362,
-        "rsi14": 57.48,
-        "atr14": 0.0034785714
+        "ema20": 0.794470352,
+        "ema50": 0.7874955966,
+        "rsi14": 56.18,
+        "atr14": 0.0033357143
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 281057466.16,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 280944100.52,
+      "data_age_seconds": 1241
     },
     {
-      "symbol": "ENA-SWAP-USDT",
+      "symbol": "SOL-SWAP-USDT",
       "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.12424,
-      "stop_loss": 0.1233560714,
-      "take_profit_1": 0.1260078571,
-      "take_profit_2": 0.1268917857,
+      "timeframe": "15m",
+      "entry": 60.17,
+      "stop_loss": 59.7896428571,
+      "take_profit_1": 60.9307142857,
+      "take_profit_2": 61.3110714286,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.711,
+      "risk_percent": 0.632,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.1236104226,
-        "ema50": 0.1231134513,
-        "rsi14": 62.06,
-        "atr14": 0.0005892857
+        "ema20": 60.0759272833,
+        "ema50": 59.3297135771,
+        "rsi14": 60.01,
+        "atr14": 0.2535714286
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 19554201.99,
-      "data_age_seconds": 473
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 1042702500.83,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "BCH-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 187.28,
+      "stop_loss": 186.0371428571,
+      "take_profit_1": 189.7657142857,
+      "take_profit_2": 191.0085714286,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.664,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 186.7799967061,
+        "ema50": 184.444791692,
+        "rsi14": 61.99,
+        "atr14": 0.8285714286
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 7092846.17,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "LINK-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 7.981,
-      "stop_loss": 7.9236785714,
-      "take_profit_1": 8.0956428571,
-      "take_profit_2": 8.1529642857,
+      "entry": 8.004,
+      "stop_loss": 7.9497857143,
+      "take_profit_1": 8.1124285714,
+      "take_profit_2": 8.1666428571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.677,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 7.9856976772,
+        "ema50": 7.9307746773,
+        "rsi14": 55.41,
+        "atr14": 0.0361428571
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6966659.13,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "HYPE-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 66.289,
+      "stop_loss": 65.8275357143,
+      "take_profit_1": 67.2119285714,
+      "take_profit_2": 67.6733928571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.696,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 66.1578953729,
+        "ema50": 66.0153456837,
+        "rsi14": 53.2,
+        "atr14": 0.3076428571
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 50757619.21,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "ADA-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.1358,
+      "stop_loss": 0.134825,
+      "take_profit_1": 0.13775,
+      "take_profit_2": 0.138725,
       "risk_reward_target_1": 2.0,
       "risk_percent": 0.718,
       "risk_level": "LOW",
@@ -361,518 +433,446 @@
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 7.9797480957,
-        "ema50": 7.9216314437,
-        "rsi14": 51.99,
-        "atr14": 0.0382142857
+        "ema20": 0.1352597948,
+        "ema50": 0.1338345973,
+        "rsi14": 64.15,
+        "atr14": 0.00065
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6954976.26,
-      "data_age_seconds": 1374
-    },
-    {
-      "symbol": "ADA-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.1355,
-      "stop_loss": 0.1345035714,
-      "take_profit_1": 0.1374928571,
-      "take_profit_2": 0.1384892857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.735,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1350706166,
-        "ema50": 0.1335839792,
-        "rsi14": 61.0,
-        "atr14": 0.0006642857
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 50183651.76,
-      "data_age_seconds": 1372
-    },
-    {
-      "symbol": "BCH-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 187.54,
-      "stop_loss": 186.1589285714,
-      "take_profit_1": 190.3021428571,
-      "take_profit_2": 191.6832142857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.736,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 186.5564760891,
-        "ema50": 184.0649846811,
-        "rsi14": 65.51,
-        "atr14": 0.9207142857
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 7210513.82,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "VIRTUAL-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.3152,
-      "stop_loss": 0.3176535714,
-      "take_profit_1": 0.3102928571,
-      "take_profit_2": 0.3078392857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.778,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.3164515196,
-        "ema50": 0.3185380026,
-        "rsi14": 42.36,
-        "atr14": 0.0016357143
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6119252.49,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "ZEC-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 685.9,
-      "stop_loss": 680.4014285714,
-      "take_profit_1": 696.8971428571,
-      "take_profit_2": 702.3957142857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.802,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 683.5238194672,
-        "ema50": 678.4508901835,
-        "rsi14": 57.85,
-        "atr14": 3.6657142857
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 35485971.24,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 48509004.28,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "ETH-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 1567.86,
-      "stop_loss": 1554.4510714286,
-      "take_profit_1": 1594.6778571429,
-      "take_profit_2": 1608.0867857143,
+      "entry": 1566.64,
+      "stop_loss": 1555.0910714286,
+      "take_profit_1": 1589.7378571429,
+      "take_profit_2": 1601.2867857143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.855,
+      "risk_percent": 0.737,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 1565.7903989779,
-        "ema50": 1545.7196430754,
-        "rsi14": 55.93,
-        "atr14": 8.9392857143
+        "ema20": 1565.8899175672,
+        "ema50": 1548.0281646439,
+        "rsi14": 54.34,
+        "atr14": 7.6992857143
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 4686965502.71,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 4684413146.45,
+      "data_age_seconds": 1241
     },
     {
-      "symbol": "NEAR-SWAP-USDT",
+      "symbol": "DOGE-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 2.437,
-      "stop_loss": 2.4156785714,
-      "take_profit_1": 2.4796428571,
-      "take_profit_2": 2.5009642857,
+      "entry": 0.05007,
+      "stop_loss": 0.0496960714,
+      "take_profit_1": 0.0508178571,
+      "take_profit_2": 0.0511917857,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.875,
+      "risk_percent": 0.747,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 2.4346278261,
-        "ema50": 2.4056203468,
-        "rsi14": 54.83,
-        "atr14": 0.0142142857
+        "ema20": 0.0498875803,
+        "ema50": 0.0492060264,
+        "rsi14": 63.13,
+        "atr14": 0.0002492857
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 23246657.85,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "ICNT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.5282,
-      "stop_loss": 0.5235178571,
-      "take_profit_1": 0.5375642857,
-      "take_profit_2": 0.5422464286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.886,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.5248917794,
-        "ema50": 0.5235982447,
-        "rsi14": 58.12,
-        "atr14": 0.0031214286
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 7215983.1,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "EGLD-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 2.461,
-      "stop_loss": 2.4831785714,
-      "take_profit_1": 2.4166428571,
-      "take_profit_2": 2.3944642857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.901,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 2.4916443714,
-        "ema50": 2.5086041154,
-        "rsi14": 33.07,
-        "atr14": 0.0147857143
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 12353514.01,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "NOT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.0002868,
-      "stop_loss": 0.0002841643,
-      "take_profit_1": 0.0002920714,
-      "take_profit_2": 0.0002947071,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.919,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0002842288,
-        "ema50": 0.0002825582,
-        "rsi14": 63.43,
-        "atr14": 1.7571e-06
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 11933725.54,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "LTC-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 43.43,
-      "stop_loss": 43.025,
-      "take_profit_1": 44.24,
-      "take_profit_2": 44.645,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.933,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 43.0708651351,
-        "ema50": 42.5791021643,
-        "rsi14": 63.73,
-        "atr14": 0.27
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 7919171.96,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "FIGHT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.03561,
-      "stop_loss": 0.0352749643,
-      "take_profit_1": 0.0362800714,
-      "take_profit_2": 0.0366151071,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.941,
-      "risk_level": "LOW",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0354953112,
-        "ema50": 0.0353548922,
-        "rsi14": 56.05,
-        "atr14": 0.0002233571
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6556774.34,
-      "data_age_seconds": 474
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 88462743.88,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "APT-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.3838,
-      "stop_loss": 0.3801785714,
-      "take_profit_1": 0.3910428571,
-      "take_profit_2": 0.3946642857,
+      "entry": 0.3859,
+      "stop_loss": 0.3828464286,
+      "take_profit_1": 0.3920071429,
+      "take_profit_2": 0.3950607143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.944,
+      "risk_percent": 0.791,
       "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.3817678308,
-        "ema50": 0.378866447,
-        "rsi14": 58.45,
-        "atr14": 0.0024142857
+        "ema20": 0.3844914355,
+        "ema50": 0.381126356,
+        "rsi14": 58.29,
+        "atr14": 0.0020357143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 7127528.1,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "UNI-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 4.465,
-      "stop_loss": 4.4183928571,
-      "take_profit_1": 4.5582142857,
-      "take_profit_2": 4.6048214286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.044,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 4.4381790483,
-        "ema50": 4.3789947658,
-        "rsi14": 58.92,
-        "atr14": 0.0310714286
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 15641506.86,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "CAPAPP-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.09099,
-      "stop_loss": 0.0898928571,
-      "take_profit_1": 0.0931842857,
-      "take_profit_2": 0.0942814286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.206,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0907355231,
-        "ema50": 0.0904465834,
-        "rsi14": 56.25,
-        "atr14": 0.0007314286
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 5146339.9,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "ENA-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.12424,
-      "stop_loss": 0.1227164286,
-      "take_profit_1": 0.1272871429,
-      "take_profit_2": 0.1288107143,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.226,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1229664302,
-        "ema50": 0.1214492706,
-        "rsi14": 62.27,
-        "atr14": 0.0010157143
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 19554201.99,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "POWER-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.11515,
-      "stop_loss": 0.1166232143,
-      "take_profit_1": 0.1122035714,
-      "take_profit_2": 0.1107303571,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.279,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1167679789,
-        "ema50": 0.1177511127,
-        "rsi14": 32.12,
-        "atr14": 0.0009821429
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6590054.82,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "NOT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.0002871,
-      "stop_loss": 0.0002832857,
-      "take_profit_1": 0.0002947286,
-      "take_profit_2": 0.0002985429,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.329,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.000282249,
-        "ema50": 0.0002822408,
-        "rsi14": 65.95,
-        "atr14": 2.5429e-06
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 11933725.54,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "STRK-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.04637,
-      "stop_loss": 0.0457453571,
-      "take_profit_1": 0.0476192857,
-      "take_profit_2": 0.0482439286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.347,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0458565459,
-        "ema50": 0.0457782062,
-        "rsi14": 58.0,
-        "atr14": 0.0004164286
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 10289179.1,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 7217348.91,
+      "data_age_seconds": 342
     },
     {
       "symbol": "TAKE-SWAP-USDT",
       "direction": "SHORT",
       "timeframe": "5m",
-      "entry": 0.0498,
-      "stop_loss": 0.0504910714,
-      "take_profit_1": 0.0484178571,
-      "take_profit_2": 0.0477267857,
+      "entry": 0.04972,
+      "stop_loss": 0.0501196429,
+      "take_profit_1": 0.0489207143,
+      "take_profit_2": 0.0485210714,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 1.388,
-      "risk_level": "MEDIUM",
+      "risk_percent": 0.804,
+      "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0498858665,
-        "ema50": 0.0502748767,
-        "rsi14": 47.08,
-        "atr14": 0.0004607143
+        "ema20": 0.0497804656,
+        "ema50": 0.0500995609,
+        "rsi14": 47.38,
+        "atr14": 0.0002664286
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6275055.86,
-      "data_age_seconds": 474
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6119707.62,
+      "data_age_seconds": 342
     },
     {
-      "symbol": "1000PEPE-SWAP-USDT",
+      "symbol": "SUI-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.0042154,
-      "stop_loss": 0.0041537393,
-      "take_profit_1": 0.0043387214,
-      "take_profit_2": 0.0044003821,
+      "entry": 0.6207,
+      "stop_loss": 0.6155678571,
+      "take_profit_1": 0.6309642857,
+      "take_profit_2": 0.6360964286,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 1.463,
-      "risk_level": "MEDIUM",
+      "risk_percent": 0.827,
+      "risk_level": "LOW",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0041852098,
-        "ema50": 0.004090732,
-        "rsi14": 59.63,
-        "atr14": 4.11071e-05
+        "ema20": 0.6160304851,
+        "ema50": 0.6063846225,
+        "rsi14": 64.29,
+        "atr14": 0.0034214286
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 28952878.5,
-      "data_age_seconds": 1373
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 16762990.25,
+      "data_age_seconds": 1241
     },
     {
-      "symbol": "BLESS-SWAP-USDT",
+      "symbol": "LTC-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 43.53,
+      "stop_loss": 43.1346428571,
+      "take_profit_1": 44.3207142857,
+      "take_profit_2": 44.7160714286,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.908,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 43.1757935387,
+        "ema50": 42.6803261983,
+        "rsi14": 65.07,
+        "atr14": 0.2635714286
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 7897010.86,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "NOT-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.009649,
-      "stop_loss": 0.0095017857,
-      "take_profit_1": 0.0099434286,
-      "take_profit_2": 0.0100906429,
+      "entry": 0.0002853,
+      "stop_loss": 0.0002826429,
+      "take_profit_1": 0.0002906143,
+      "take_profit_2": 0.0002932714,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 1.526,
+      "risk_percent": 0.931,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0002846223,
+        "ema50": 0.0002832746,
+        "rsi14": 54.28,
+        "atr14": 1.7714e-06
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 11509630.3,
+      "data_age_seconds": 341
+    },
+    {
+      "symbol": "LDO-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.2244,
+      "stop_loss": 0.222225,
+      "take_profit_1": 0.22875,
+      "take_profit_2": 0.230925,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 0.969,
+      "risk_level": "LOW",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.2240595659,
+        "ema50": 0.2204170912,
+        "rsi14": 55.7,
+        "atr14": 0.00145
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 5140281.03,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "FIL-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.4722,
+      "stop_loss": 0.4674214286,
+      "take_profit_1": 0.4817571429,
+      "take_profit_2": 0.4865357143,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.012,
       "risk_level": "MEDIUM",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0094942091,
-        "ema50": 0.0094235311,
-        "rsi14": 63.81,
-        "atr14": 9.81429e-05
+        "ema20": 0.4714862473,
+        "ema50": 0.4673467969,
+        "rsi14": 52.8,
+        "atr14": 0.0031857143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 15261241.4,
-      "data_age_seconds": 473
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 9927222.69,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "TRUMP-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.7964,
+      "stop_loss": 0.7883321429,
+      "take_profit_1": 0.8125357143,
+      "take_profit_2": 0.8206035714,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.013,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.7921928692,
+        "ema50": 0.7845341001,
+        "rsi14": 59.52,
+        "atr14": 0.0053785714
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6578849.96,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "VIRTUAL-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 0.3157,
+      "stop_loss": 0.3189785714,
+      "take_profit_1": 0.3091428571,
+      "take_profit_2": 0.3058642857,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.039,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.3160911095,
+        "ema50": 0.3177656862,
+        "rsi14": 46.77,
+        "atr14": 0.0021857143
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6330669.94,
+      "data_age_seconds": 342
+    },
+    {
+      "symbol": "PIEVERSE-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 3.7547,
+      "stop_loss": 3.795575,
+      "take_profit_1": 3.67295,
+      "take_profit_2": 3.632075,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.089,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 3.8135710918,
+        "ema50": 3.8687170961,
+        "rsi14": 36.88,
+        "atr14": 0.02725
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 16472315.84,
+      "data_age_seconds": 341
+    },
+    {
+      "symbol": "ENA-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.12356,
+      "stop_loss": 0.1221478571,
+      "take_profit_1": 0.1263842857,
+      "take_profit_2": 0.1277964286,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.143,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.1232529171,
+        "ema50": 0.121747305,
+        "rsi14": 55.01,
+        "atr14": 0.0009414286
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 19394999.82,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "RIVER-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 1.1345,
+      "stop_loss": 1.1479035714,
+      "take_profit_1": 1.1076928571,
+      "take_profit_2": 1.0942892857,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.181,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 1.1441189036,
+        "ema50": 1.1766067326,
+        "rsi14": 38.83,
+        "atr14": 0.0089357143
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 34710080.2,
+      "data_age_seconds": 341
+    },
+    {
+      "symbol": "APT-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.3859,
+      "stop_loss": 0.3811321429,
+      "take_profit_1": 0.3954357143,
+      "take_profit_2": 0.4002035714,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.236,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.3801205893,
+        "ema50": 0.373232842,
+        "rsi14": 67.46,
+        "atr14": 0.0031785714
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 7217348.91,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "STRK-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "5m",
+      "entry": 0.0463,
+      "stop_loss": 0.0457042857,
+      "take_profit_1": 0.0474914286,
+      "take_profit_2": 0.0480871429,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.287,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0462285435,
+        "ema50": 0.0459870672,
+        "rsi14": 52.66,
+        "atr14": 0.0003971429
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 10408239.28,
+      "data_age_seconds": 342
+    },
+    {
+      "symbol": "FIGHT-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry": 0.035156,
+      "stop_loss": 0.0356550714,
+      "take_profit_1": 0.0341578571,
+      "take_profit_2": 0.0336587857,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.42,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0353725961,
+        "ema50": 0.0356800654,
+        "rsi14": 45.59,
+        "atr14": 0.0003327143
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6544998.6,
+      "data_age_seconds": 1242
+    },
+    {
+      "symbol": "NOT-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.0002836,
+      "stop_loss": 0.0002793464,
+      "take_profit_1": 0.0002921071,
+      "take_profit_2": 0.0002963607,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.5,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0002828247,
+        "ema50": 0.0002824949,
+        "rsi14": 53.31,
+        "atr14": 2.8357e-06
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 11509630.3,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "BTC-SWAP-USDT",
@@ -895,8 +895,8 @@
         "atr14": 490.5642857143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6369536801.58,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 6344607553.39,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "XRP-SWAP-USDT",
@@ -919,32 +919,8 @@
         "atr14": 0.0084928571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 281057466.16,
-      "data_age_seconds": 4072
-    },
-    {
-      "symbol": "RIVER-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 1.1445,
-      "stop_loss": 1.1630142857,
-      "take_profit_1": 1.1074714286,
-      "take_profit_2": 1.0889571429,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.618,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 1.1571978026,
-        "ema50": 1.1946281624,
-        "rsi14": 38.2,
-        "atr14": 0.0123428571
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 34810450.83,
-      "data_age_seconds": 473
+      "quote_volume_24h": 280944100.52,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "HYPE-SWAP-USDT",
@@ -967,8 +943,32 @@
         "atr14": 0.7208571429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 50780889.94,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 50757619.21,
+      "data_age_seconds": 6641
+    },
+    {
+      "symbol": "FRAX-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 0.2877,
+      "stop_loss": 0.292575,
+      "take_profit_1": 0.27795,
+      "take_profit_2": 0.273075,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.694,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.2884197931,
+        "ema50": 0.2927821377,
+        "rsi14": 45.49,
+        "atr14": 0.00325
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 8094505.06,
+      "data_age_seconds": 342
     },
     {
       "symbol": "QNT-SWAP-USDT",
@@ -991,32 +991,8 @@
         "atr14": 1.4042857143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 9359910.29,
-      "data_age_seconds": 4073
-    },
-    {
-      "symbol": "FRAX-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.285,
-      "stop_loss": 0.2900035714,
-      "take_profit_1": 0.2749928571,
-      "take_profit_2": 0.2699892857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.756,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.2921375832,
-        "ema50": 0.2958441186,
-        "rsi14": 34.51,
-        "atr14": 0.0033357143
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 8463344.56,
-      "data_age_seconds": 473
+      "quote_volume_24h": 9304798.44,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "CAPAPP-SWAP-USDT",
@@ -1039,32 +1015,8 @@
         "atr14": 0.0011021429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 5146339.9,
-      "data_age_seconds": 4074
-    },
-    {
-      "symbol": "EVAA-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.5907,
-      "stop_loss": 0.6016714286,
-      "take_profit_1": 0.5687571429,
-      "take_profit_2": 0.5577857143,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.857,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.6052737713,
-        "ema50": 0.6066727758,
-        "rsi14": 33.17,
-        "atr14": 0.0073142857
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 9641658.41,
-      "data_age_seconds": 473
+      "quote_volume_24h": 5108506.18,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "LINK-SWAP-USDT",
@@ -1087,56 +1039,8 @@
         "atr14": 0.0987857143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6954976.26,
-      "data_age_seconds": 4074
-    },
-    {
-      "symbol": "POWER-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "15m",
-      "entry": 0.11556,
-      "stop_loss": 0.1178014286,
-      "take_profit_1": 0.1110771429,
-      "take_profit_2": 0.1088357143,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 1.94,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1179216479,
-        "ema50": 0.1192943664,
-        "rsi14": 35.74,
-        "atr14": 0.0014942857
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6590054.82,
-      "data_age_seconds": 1374
-    },
-    {
-      "symbol": "LISTA-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.10372,
-      "stop_loss": 0.1058446429,
-      "take_profit_1": 0.0994707143,
-      "take_profit_2": 0.0973460714,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.048,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1040262637,
-        "ema50": 0.1044015618,
-        "rsi14": 47.72,
-        "atr14": 0.0014164286
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 48270294.07,
-      "data_age_seconds": 472
+      "quote_volume_24h": 6966659.13,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "AAVE-SWAP-USDT",
@@ -1159,80 +1063,32 @@
         "atr14": 1.3178571429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 39934260.02,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 39972019.57,
+      "data_age_seconds": 6641
     },
     {
-      "symbol": "O1-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.6142,
-      "stop_loss": 0.6270464286,
-      "take_profit_1": 0.5885071429,
-      "take_profit_2": 0.5756607143,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.092,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.6250477483,
-        "ema50": 0.6313212089,
-        "rsi14": 36.37,
-        "atr14": 0.0085642857
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 19262145.86,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "PIEVERSE-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 3.7912,
-      "stop_loss": 3.8721678571,
-      "take_profit_1": 3.6292642857,
-      "take_profit_2": 3.5482964286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.136,
-      "risk_level": "MEDIUM",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 3.8617503959,
-        "ema50": 3.9062599037,
-        "rsi14": 37.67,
-        "atr14": 0.0539785714
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 16674329.14,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "SKYAI-SWAP-USDT",
+      "symbol": "LISTA-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.06639,
-      "stop_loss": 0.0649317857,
-      "take_profit_1": 0.0693064286,
-      "take_profit_2": 0.0707646429,
+      "entry": 0.10574,
+      "stop_loss": 0.1035146429,
+      "take_profit_1": 0.1101907143,
+      "take_profit_2": 0.1124160714,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 2.196,
+      "risk_percent": 2.105,
       "risk_level": "MEDIUM",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0661601728,
-        "ema50": 0.0642556873,
-        "rsi14": 54.36,
-        "atr14": 0.0009721429
+        "ema20": 0.1051513311,
+        "ema50": 0.1048499997,
+        "rsi14": 53.38,
+        "atr14": 0.0014835714
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6482715.94,
-      "data_age_seconds": 474
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 48551630.14,
+      "data_age_seconds": 341
     },
     {
       "symbol": "TRUMP-SWAP-USDT",
@@ -1255,8 +1111,32 @@
         "atr14": 0.0122428571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6577121.08,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 6578849.96,
+      "data_age_seconds": 6642
+    },
+    {
+      "symbol": "TAKE-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry": 0.04984,
+      "stop_loss": 0.0510025,
+      "take_profit_1": 0.047515,
+      "take_profit_2": 0.0463525,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 2.332,
+      "risk_level": "MEDIUM",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0501575641,
+        "ema50": 0.0512107332,
+        "rsi14": 45.52,
+        "atr14": 0.000775
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6119707.62,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "ZEC-SWAP-USDT",
@@ -1279,80 +1159,56 @@
         "atr14": 10.6778571429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 35485971.24,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 36397333.6,
+      "data_age_seconds": 6641
     },
     {
-      "symbol": "BLESS-SWAP-USDT",
+      "symbol": "STRK-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.009608,
-      "stop_loss": 0.0093610357,
-      "take_profit_1": 0.0101019286,
-      "take_profit_2": 0.0103488929,
+      "entry": 0.04665,
+      "stop_loss": 0.04548,
+      "take_profit_1": 0.04899,
+      "take_profit_2": 0.05016,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 2.57,
+      "risk_percent": 2.508,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0094124401,
-        "ema50": 0.0093739489,
-        "rsi14": 59.16,
-        "atr14": 0.0001646429
+        "ema20": 0.0459578066,
+        "ema50": 0.0452796962,
+        "rsi14": 59.28,
+        "atr14": 0.00078
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 15261241.4,
-      "data_age_seconds": 1373
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 10408239.28,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "WLD-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.262,
-      "stop_loss": 0.2552285714,
-      "take_profit_1": 0.2755428571,
-      "take_profit_2": 0.2823142857,
+      "entry": 0.2603,
+      "stop_loss": 0.2535285714,
+      "take_profit_1": 0.2738428571,
+      "take_profit_2": 0.2806142857,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 2.585,
+      "risk_percent": 2.601,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.2598224319,
-        "ema50": 0.2505044426,
-        "rsi14": 58.99,
+        "ema20": 0.2601633582,
+        "ema50": 0.2517111817,
+        "rsi14": 54.78,
         "atr14": 0.0045142857
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 19589327.18,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "INIT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.3125,
-      "stop_loss": 0.3041525,
-      "take_profit_1": 0.329195,
-      "take_profit_2": 0.3375425,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.671,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.3118188923,
-        "ema50": 0.3066755246,
-        "rsi14": 52.0,
-        "atr14": 0.005565
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 39980315.86,
-      "data_age_seconds": 472
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 20059327.14,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "ICNT-SWAP-USDT",
@@ -1375,8 +1231,8 @@
         "atr14": 0.0098214286
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 7215983.1,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 7032130.94,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "VVV-SWAP-USDT",
@@ -1399,8 +1255,8 @@
         "atr14": 0.5312857143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 5760732.97,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 5731850.01,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "FIL-SWAP-USDT",
@@ -1423,152 +1279,56 @@
         "atr14": 0.0089428571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 9832613.28,
-      "data_age_seconds": 4073
-    },
-    {
-      "symbol": "TAKE-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "15m",
-      "entry": 0.04934,
-      "stop_loss": 0.0507660714,
-      "take_profit_1": 0.0464878571,
-      "take_profit_2": 0.0450617857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.89,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0503122644,
-        "ema50": 0.0514023068,
-        "rsi14": 41.12,
-        "atr14": 0.0009507143
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6275055.86,
-      "data_age_seconds": 1374
-    },
-    {
-      "symbol": "BTW-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "15m",
-      "entry": 3.5343,
-      "stop_loss": 3.6388607143,
-      "take_profit_1": 3.3251785714,
-      "take_profit_2": 3.2206178571,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.958,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 3.5606022134,
-        "ema50": 3.5743666369,
-        "rsi14": 45.79,
-        "atr14": 0.0697071429
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 10624489.57,
-      "data_age_seconds": 1373
+      "quote_volume_24h": 9927222.69,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "O1-SWAP-USDT",
       "direction": "SHORT",
       "timeframe": "15m",
-      "entry": 0.6153,
-      "stop_loss": 0.6340178571,
-      "take_profit_1": 0.5778642857,
-      "take_profit_2": 0.5591464286,
+      "entry": 0.6165,
+      "stop_loss": 0.6351964286,
+      "take_profit_1": 0.5791071429,
+      "take_profit_2": 0.5604107143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 3.042,
+      "risk_percent": 3.033,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.6345174985,
-        "ema50": 0.6716956894,
-        "rsi14": 37.45,
-        "atr14": 0.0124785714
+        "ema20": 0.628305639,
+        "ema50": 0.6647596864,
+        "rsi14": 40.48,
+        "atr14": 0.0124642857
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 19262145.86,
-      "data_age_seconds": 1373
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 18551924.79,
+      "data_age_seconds": 1241
     },
     {
-      "symbol": "EDEN-SWAP-USDT",
+      "symbol": "SKYAI-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.08465,
-      "stop_loss": 0.0819210714,
-      "take_profit_1": 0.0901078571,
-      "take_profit_2": 0.0928367857,
+      "entry": 0.06692,
+      "stop_loss": 0.0647353571,
+      "take_profit_1": 0.0712892857,
+      "take_profit_2": 0.0734739286,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 3.224,
+      "risk_percent": 3.265,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0826879482,
-        "ema50": 0.0804153259,
-        "rsi14": 61.51,
-        "atr14": 0.0018192857
+        "ema20": 0.0662063744,
+        "ema50": 0.0648153356,
+        "rsi14": 55.13,
+        "atr14": 0.0014564286
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 50191021.79,
-      "data_age_seconds": 472
-    },
-    {
-      "symbol": "FRAX-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "15m",
-      "entry": 0.2917,
-      "stop_loss": 0.3011285714,
-      "take_profit_1": 0.2728428571,
-      "take_profit_2": 0.2634142857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 3.232,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.2967366224,
-        "ema50": 0.301279763,
-        "rsi14": 42.44,
-        "atr14": 0.0062857143
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 8463344.56,
-      "data_age_seconds": 1373
-    },
-    {
-      "symbol": "PONS-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.1573,
-      "stop_loss": 0.1522107143,
-      "take_profit_1": 0.1674785714,
-      "take_profit_2": 0.1725678571,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 3.235,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1533058712,
-        "ema50": 0.1501503793,
-        "rsi14": 61.17,
-        "atr14": 0.0033928571
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 5585637.98,
-      "data_age_seconds": 1374
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 7995006.35,
+      "data_age_seconds": 342
     },
     {
       "symbol": "ENA-SWAP-USDT",
@@ -1591,8 +1351,32 @@
         "atr14": 0.0027507143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 19554201.99,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 19395137.03,
+      "data_age_seconds": 6641
+    },
+    {
+      "symbol": "FRAX-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry": 0.2878,
+      "stop_loss": 0.2977107143,
+      "take_profit_1": 0.2679785714,
+      "take_profit_2": 0.2580678571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 3.444,
+      "risk_level": "HIGH",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.2938562027,
+        "ema50": 0.2995055042,
+        "rsi14": 41.43,
+        "atr14": 0.0066071429
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 8094505.06,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "QNT-SWAP-USDT",
@@ -1615,8 +1399,8 @@
         "atr14": 3.0142857143
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 9359910.29,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 9304798.44,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "HYPE-SWAP-USDT",
@@ -1639,8 +1423,8 @@
         "atr14": 1.6444285714
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 50781081.24,
-      "data_age_seconds": 18472
+      "quote_volume_24h": 50757619.21,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "PIEVERSE-SWAP-USDT",
@@ -1663,8 +1447,8 @@
         "atr14": 0.0959714286
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 16674329.14,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 16472315.84,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "STRK-SWAP-USDT",
@@ -1687,8 +1471,8 @@
         "atr14": 0.0011735714
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 10289179.1,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 10408239.28,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "POWER-SWAP-USDT",
@@ -1711,32 +1495,8 @@
         "atr14": 0.0029721429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6590054.82,
-      "data_age_seconds": 4074
-    },
-    {
-      "symbol": "MMT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.179,
-      "stop_loss": 0.1718642857,
-      "take_profit_1": 0.1932714286,
-      "take_profit_2": 0.2004071429,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 3.986,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.1700945079,
-        "ema50": 0.1638871297,
-        "rsi14": 66.53,
-        "atr14": 0.0047571429
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 28290437.38,
-      "data_age_seconds": 1373
+      "quote_volume_24h": 6398363.67,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "AAVE-SWAP-USDT",
@@ -1759,8 +1519,56 @@
         "atr14": 2.6135714286
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 39934260.02,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 39972019.57,
+      "data_age_seconds": 21041
+    },
+    {
+      "symbol": "RIVER-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry": 1.1423,
+      "stop_loss": 1.1899464286,
+      "take_profit_1": 1.0470071429,
+      "take_profit_2": 0.9993607143,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 4.171,
+      "risk_level": "HIGH",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 1.1866360139,
+        "ema50": 1.2017347911,
+        "rsi14": 37.25,
+        "atr14": 0.0317642857
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 34710080.2,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "MMT-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "5m",
+      "entry": 0.184,
+      "stop_loss": 0.1761785714,
+      "take_profit_1": 0.1996428571,
+      "take_profit_2": 0.2074642857,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 4.251,
+      "risk_level": "HIGH",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.1761834126,
+        "ema50": 0.1723301046,
+        "rsi14": 63.46,
+        "atr14": 0.0052142857
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 30720264.03,
+      "data_age_seconds": 341
     },
     {
       "symbol": "FIGHT-SWAP-USDT",
@@ -1783,56 +1591,32 @@
         "atr14": 0.0010498571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6556774.34,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 6544998.6,
+      "data_age_seconds": 6642
     },
     {
-      "symbol": "LISTA-SWAP-USDT",
-      "direction": "SHORT",
+      "symbol": "SKYAI-SWAP-USDT",
+      "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.10313,
-      "stop_loss": 0.1077939286,
-      "take_profit_1": 0.0938021429,
-      "take_profit_2": 0.0891382143,
+      "entry": 0.06706,
+      "stop_loss": 0.063835,
+      "take_profit_1": 0.07351,
+      "take_profit_2": 0.076735,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 4.522,
+      "risk_percent": 4.809,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.1045125583,
-        "ema50": 0.1074977487,
-        "rsi14": 45.1,
-        "atr14": 0.0031092857
+        "ema20": 0.0643835531,
+        "ema50": 0.0601748206,
+        "rsi14": 63.48,
+        "atr14": 0.00215
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 48270294.07,
-      "data_age_seconds": 1372
-    },
-    {
-      "symbol": "RIVER-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "15m",
-      "entry": 1.1415,
-      "stop_loss": 1.1931428571,
-      "take_profit_1": 1.0382142857,
-      "take_profit_2": 0.9865714286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 4.524,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 1.2043158076,
-        "ema50": 1.2101146952,
-        "rsi14": 35.34,
-        "atr14": 0.0344285714
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 34810450.83,
-      "data_age_seconds": 1373
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 7995006.35,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "VIRTUAL-SWAP-USDT",
@@ -1855,8 +1639,8 @@
         "atr14": 0.0101571429
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6119252.49,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 6330669.94,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "TRUMP-SWAP-USDT",
@@ -1879,32 +1663,32 @@
         "atr14": 0.0268
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 6577121.08,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 6578849.96,
+      "data_age_seconds": 21042
     },
     {
-      "symbol": "EDEN-SWAP-USDT",
+      "symbol": "MMT-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.08423,
-      "stop_loss": 0.0798360714,
-      "take_profit_1": 0.0930178571,
-      "take_profit_2": 0.0974117857,
+      "entry": 0.1818,
+      "stop_loss": 0.1721892857,
+      "take_profit_1": 0.2010214286,
+      "take_profit_2": 0.2106321429,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 5.217,
+      "risk_percent": 5.286,
       "risk_level": "HIGH",
       "quality_score": 100,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0799490295,
-        "ema50": 0.0779077861,
-        "rsi14": 63.59,
-        "atr14": 0.0029292857
+        "ema20": 0.1714088144,
+        "ema50": 0.1651286739,
+        "rsi14": 62.45,
+        "atr14": 0.0064071429
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 50191021.79,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 30720264.03,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "PONS-SWAP-USDT",
@@ -1927,8 +1711,32 @@
         "atr14": 0.0057642857
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 5585637.98,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 5653166.2,
+      "data_age_seconds": 6642
+    },
+    {
+      "symbol": "EDEN-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.08077,
+      "stop_loss": 0.0761982143,
+      "take_profit_1": 0.0899135714,
+      "take_profit_2": 0.0944853571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 5.66,
+      "risk_level": "HIGH",
+      "quality_score": 100,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.0804945291,
+        "ema50": 0.0783824544,
+        "rsi14": 52.8,
+        "atr14": 0.0030478571
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 51660531.78,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "EVAA-SWAP-USDT",
@@ -1951,8 +1759,8 @@
         "atr14": 0.0263785714
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 9641651.23,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 9996800.05,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "FRAX-SWAP-USDT",
@@ -1975,32 +1783,8 @@
         "atr14": 0.0128714286
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 8463335.47,
-      "data_age_seconds": 4073
-    },
-    {
-      "symbol": "INIT-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.31367,
-      "stop_loss": 0.2923078571,
-      "take_profit_1": 0.3563942857,
-      "take_profit_2": 0.3777564286,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 6.81,
-      "risk_level": "HIGH",
-      "quality_score": 100,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.3052463572,
-        "ema50": 0.2905630392,
-        "rsi14": 57.36,
-        "atr14": 0.0142414286
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 39980315.86,
-      "data_age_seconds": 1372
+      "quote_volume_24h": 8094505.06,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "STRK-SWAP-USDT",
@@ -2023,8 +1807,8 @@
         "atr14": 0.0021521429
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 10289179.1,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 10408239.28,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "EDEN-SWAP-USDT",
@@ -2047,8 +1831,8 @@
         "atr14": 0.004265
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 50191021.79,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 51660531.78,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "TAKE-SWAP-USDT",
@@ -2071,8 +1855,8 @@
         "atr14": 0.0025678571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6275055.86,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 6119707.62,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "MMT-SWAP-USDT",
@@ -2095,8 +1879,8 @@
         "atr14": 0.0116642857
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 28289893.84,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 30720264.03,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "PIEVERSE-SWAP-USDT",
@@ -2119,8 +1903,8 @@
         "atr14": 0.26475
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 16674329.14,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 16472315.84,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "O1-SWAP-USDT",
@@ -2143,8 +1927,8 @@
         "atr14": 0.0548285714
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 19262145.86,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 18551924.79,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "LISTA-SWAP-USDT",
@@ -2167,8 +1951,8 @@
         "atr14": 0.011005
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 48270294.07,
-      "data_age_seconds": 18472
+      "quote_volume_24h": 48551630.14,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "RIVER-SWAP-USDT",
@@ -2191,8 +1975,8 @@
         "atr14": 0.1198428571
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 34810450.83,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 34710080.2,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "BLESS-SWAP-USDT",
@@ -2215,8 +1999,8 @@
         "atr14": 0.0012517143
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 15261241.4,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 13200603.48,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "NOT-SWAP-USDT",
@@ -2239,320 +2023,224 @@
         "atr14": 4.38143e-05
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 11933725.54,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 11509630.3,
+      "data_age_seconds": 21042
     },
     {
-      "symbol": "BCH-SWAP-USDT",
+      "symbol": "BNB-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 187.51,
-      "stop_loss": 186.7771428571,
-      "take_profit_1": 188.9757142857,
-      "take_profit_2": 189.7085714286,
+      "entry": 455.78,
+      "stop_loss": 454.4942857143,
+      "take_profit_1": 458.3514285714,
+      "take_profit_2": 459.6371428571,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.391,
+      "risk_percent": 0.282,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 187.5207319682,
-        "ema50": 186.8885882986,
-        "rsi14": 51.94,
-        "atr14": 0.4885714286
+        "ema20": 455.8191551362,
+        "ema50": 455.125409654,
+        "rsi14": 50.51,
+        "atr14": 0.8571428571
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 7210513.82,
-      "data_age_seconds": 474
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 77776275.66,
+      "data_age_seconds": 341
     },
     {
-      "symbol": "QNT-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 123.21,
-      "stop_loss": 123.6942857143,
-      "take_profit_1": 122.2414285714,
-      "take_profit_2": 121.7571428571,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.393,
-      "risk_level": "LOW",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 123.1899066452,
-        "ema50": 123.3967274983,
-        "rsi14": 48.67,
-        "atr14": 0.3228571429
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 9359910.29,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "VVV-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 27.901,
-      "stop_loss": 28.0318214286,
-      "take_profit_1": 27.6393571429,
-      "take_profit_2": 27.5085357143,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.469,
-      "risk_level": "LOW",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 28.0667745481,
-        "ema50": 28.1774383771,
-        "rsi14": 30.49,
-        "atr14": 0.0872142857
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 5760732.97,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "UNI-SWAP-USDT",
+      "symbol": "XRP-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 4.452,
-      "stop_loss": 4.4281071429,
-      "take_profit_1": 4.4997857143,
-      "take_profit_2": 4.5236785714,
+      "entry": 0.7964,
+      "stop_loss": 0.7933892857,
+      "take_profit_1": 0.8024214286,
+      "take_profit_2": 0.8054321429,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.537,
+      "risk_percent": 0.378,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 4.4549234229,
-        "ema50": 4.4427005546,
-        "rsi14": 50.17,
-        "atr14": 0.0159285714
+        "ema20": 0.7964199111,
+        "ema50": 0.795169642,
+        "rsi14": 50.41,
+        "atr14": 0.0020071429
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 15641506.86,
-      "data_age_seconds": 473
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 280944100.52,
+      "data_age_seconds": 340
     },
     {
-      "symbol": "LDO-SWAP-USDT",
+      "symbol": "SUI-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "5m",
-      "entry": 0.2269,
-      "stop_loss": 0.2256785714,
-      "take_profit_1": 0.2293428571,
-      "take_profit_2": 0.2305642857,
+      "entry": 0.6201,
+      "stop_loss": 0.6166714286,
+      "take_profit_1": 0.6269571429,
+      "take_profit_2": 0.6303857143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.538,
+      "risk_percent": 0.553,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.2254230906,
-        "ema50": 0.223888741,
-        "rsi14": 69.46,
-        "atr14": 0.0008142857
+        "ema20": 0.6203994544,
+        "ema50": 0.6171006567,
+        "rsi14": 51.8,
+        "atr14": 0.0022857143
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 5730229.44,
-      "data_age_seconds": 474
-    },
-    {
-      "symbol": "FIL-SWAP-USDT",
-      "direction": "SHORT",
-      "timeframe": "5m",
-      "entry": 0.47,
-      "stop_loss": 0.4726035714,
-      "take_profit_1": 0.4647928571,
-      "take_profit_2": 0.4621892857,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.554,
-      "risk_level": "LOW",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.4697229596,
-        "ema50": 0.4715314664,
-        "rsi14": 48.83,
-        "atr14": 0.0017357143
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 9832613.28,
-      "data_age_seconds": 473
-    },
-    {
-      "symbol": "TRUMP-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.8015,
-      "stop_loss": 0.7968821429,
-      "take_profit_1": 0.8107357143,
-      "take_profit_2": 0.8153535714,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.576,
-      "risk_level": "LOW",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.7961996065,
-        "ema50": 0.7919820813,
-        "rsi14": 69.68,
-        "atr14": 0.0030785714
-      },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 6577121.08,
-      "data_age_seconds": 474
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 16764270.49,
+      "data_age_seconds": 341
     },
     {
       "symbol": "BTC-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 47010.1,
-      "stop_loss": 46724.275,
-      "take_profit_1": 47581.75,
-      "take_profit_2": 47867.575,
+      "entry": 46960.1,
+      "stop_loss": 46698.4035714286,
+      "take_profit_1": 47483.4928571429,
+      "take_profit_2": 47745.1892857143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.608,
+      "risk_percent": 0.557,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 47010.3549477193,
-        "ema50": 46594.2605260446,
-        "rsi14": 54.4,
-        "atr14": 190.55
+        "ema20": 47001.1097922909,
+        "ema50": 46637.3253863794,
+        "rsi14": 51.67,
+        "atr14": 174.4642857143
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6369536801.58,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6344607553.39,
+      "data_age_seconds": 1241
     },
     {
-      "symbol": "SOL-SWAP-USDT",
+      "symbol": "TRUMP-SWAP-USDT",
       "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 60.34,
-      "stop_loss": 59.9435714286,
-      "take_profit_1": 61.1328571429,
-      "take_profit_2": 61.5292857143,
+      "timeframe": "5m",
+      "entry": 0.7963,
+      "stop_loss": 0.7918,
+      "take_profit_1": 0.8053,
+      "take_profit_2": 0.8098,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.657,
+      "risk_percent": 0.565,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 60.0196592171,
-        "ema50": 59.2138098557,
-        "rsi14": 68.38,
-        "atr14": 0.2642857143
+        "ema20": 0.7970081225,
+        "ema50": 0.7936925257,
+        "rsi14": 50.35,
+        "atr14": 0.003
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 1040485316.52,
-      "data_age_seconds": 1372
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6578849.96,
+      "data_age_seconds": 342
     },
     {
-      "symbol": "DOGE-SWAP-USDT",
+      "symbol": "TAO-SWAP-USDT",
       "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.05019,
-      "stop_loss": 0.0498032143,
-      "take_profit_1": 0.0509635714,
-      "take_profit_2": 0.0513503571,
+      "timeframe": "5m",
+      "entry": 179.58,
+      "stop_loss": 178.3617857143,
+      "take_profit_1": 182.0164285714,
+      "take_profit_2": 183.2346428571,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.771,
+      "risk_percent": 0.678,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0498041961,
-        "ema50": 0.0490884267,
-        "rsi14": 69.22,
-        "atr14": 0.0002578571
+        "ema20": 178.0279913181,
+        "ema50": 176.097886599,
+        "rsi14": 69.32,
+        "atr14": 0.8121428571
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 87784118.68,
-      "data_age_seconds": 1372
-    },
-    {
-      "symbol": "SUI-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.6213,
-      "stop_loss": 0.6162642857,
-      "take_profit_1": 0.6313714286,
-      "take_profit_2": 0.6364071429,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 0.811,
-      "risk_level": "LOW",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.6137531306,
-        "ema50": 0.6043202149,
-        "rsi14": 71.46,
-        "atr14": 0.0033571429
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 15889866.03,
-      "data_age_seconds": 1373
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 11722423.63,
+      "data_age_seconds": 341
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.002844,
-      "stop_loss": 0.0028185,
-      "take_profit_1": 0.002895,
-      "take_profit_2": 0.0029205,
+      "entry": 0.002842,
+      "stop_loss": 0.0028176786,
+      "take_profit_1": 0.0028906429,
+      "take_profit_2": 0.0029149643,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.897,
+      "risk_percent": 0.856,
       "risk_level": "LOW",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.0028452507,
-        "ema50": 0.0028088666,
-        "rsi14": 52.37,
-        "atr14": 1.7e-05
+        "ema20": 0.0028460899,
+        "ema50": 0.0028133599,
+        "rsi14": 50.6,
+        "atr14": 1.62143e-05
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6636284.04,
-      "data_age_seconds": 1374
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6534792.55,
+      "data_age_seconds": 1242
     },
     {
-      "symbol": "TRUMP-SWAP-USDT",
+      "symbol": "UNI-SWAP-USDT",
       "direction": "LONG",
       "timeframe": "15m",
-      "entry": 0.8021,
-      "stop_loss": 0.7945785714,
-      "take_profit_1": 0.8171428571,
-      "take_profit_2": 0.8246642857,
+      "entry": 4.438,
+      "stop_loss": 4.3925714286,
+      "take_profit_1": 4.5288571429,
+      "take_profit_2": 4.5742857143,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 0.938,
-      "risk_level": "LOW",
+      "risk_percent": 1.024,
+      "risk_level": "MEDIUM",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.7906984928,
-        "ema50": 0.7830128579,
-        "rsi14": 69.47,
-        "atr14": 0.0050142857
+        "ema20": 4.4396795263,
+        "ema50": 4.3863675148,
+        "rsi14": 51.93,
+        "atr14": 0.0302857143
       },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 6577121.08,
-      "data_age_seconds": 1374
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 16053781.99,
+      "data_age_seconds": 1241
+    },
+    {
+      "symbol": "POWER-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 0.11302,
+      "stop_loss": 0.1143667857,
+      "take_profit_1": 0.1103264286,
+      "take_profit_2": 0.1089796429,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.192,
+      "risk_level": "MEDIUM",
+      "quality_score": 75,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.1147383602,
+        "ema50": 0.1164252752,
+        "rsi14": 29.88,
+        "atr14": 0.0008978571
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 6398363.67,
+      "data_age_seconds": 342
     },
     {
       "symbol": "BNB-SWAP-USDT",
@@ -2575,32 +2263,32 @@
         "atr14": 4.0342857143
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 77924075.65,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 77776275.66,
+      "data_age_seconds": 6641
     },
     {
-      "symbol": "WLD-SWAP-USDT",
+      "symbol": "1000PEPE-SWAP-USDT",
       "direction": "LONG",
-      "timeframe": "5m",
-      "entry": 0.2623,
-      "stop_loss": 0.2587214286,
-      "take_profit_1": 0.2694571429,
-      "take_profit_2": 0.2730357143,
+      "timeframe": "15m",
+      "entry": 0.0041677,
+      "stop_loss": 0.0041049571,
+      "take_profit_1": 0.0042931857,
+      "take_profit_2": 0.0043559286,
       "risk_reward_target_1": 2.0,
-      "risk_percent": 1.364,
+      "risk_percent": 1.505,
       "risk_level": "MEDIUM",
       "quality_score": 75,
       "probability": null,
       "probability_status": "NOT_CALIBRATED",
       "indicators": {
-        "ema20": 0.2622990779,
-        "ema50": 0.2610132802,
-        "rsi14": 49.51,
-        "atr14": 0.0023857143
+        "ema20": 0.0041831709,
+        "ema50": 0.0041005898,
+        "rsi14": 50.47,
+        "atr14": 4.18286e-05
       },
-      "candle_open_time": 1797670800000,
-      "quote_volume_24h": 19589327.18,
-      "data_age_seconds": 473
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 29486281.85,
+      "data_age_seconds": 1241
     },
     {
       "symbol": "ADA-SWAP-USDT",
@@ -2623,8 +2311,8 @@
         "atr14": 0.0014928571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 50183651.76,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 48509004.28,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "BCH-SWAP-USDT",
@@ -2647,8 +2335,32 @@
         "atr14": 2.1021428571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 7210513.82,
-      "data_age_seconds": 4074
+      "quote_volume_24h": 7092846.17,
+      "data_age_seconds": 6642
+    },
+    {
+      "symbol": "EVAA-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "5m",
+      "entry": 0.5757,
+      "stop_loss": 0.5857392857,
+      "take_profit_1": 0.5556214286,
+      "take_profit_2": 0.5455821429,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 1.744,
+      "risk_level": "MEDIUM",
+      "quality_score": 75,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.5908478142,
+        "ema50": 0.5990542333,
+        "rsi14": 28.08,
+        "atr14": 0.0066928571
+      },
+      "candle_open_time": 1797673500000,
+      "quote_volume_24h": 9996800.05,
+      "data_age_seconds": 342
     },
     {
       "symbol": "LTC-SWAP-USDT",
@@ -2671,8 +2383,8 @@
         "atr14": 0.5121428571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 7919171.96,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 7897010.86,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "NEAR-SWAP-USDT",
@@ -2695,8 +2407,32 @@
         "atr14": 0.0335714286
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 23246652.97,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 23133608.68,
+      "data_age_seconds": 6641
+    },
+    {
+      "symbol": "POWER-SWAP-USDT",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry": 0.11309,
+      "stop_loss": 0.1154717857,
+      "take_profit_1": 0.1083264286,
+      "take_profit_2": 0.1059446429,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 2.106,
+      "risk_level": "MEDIUM",
+      "quality_score": 75,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.1166849717,
+        "ema50": 0.1185996506,
+        "rsi14": 29.94,
+        "atr14": 0.0015878571
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 6398324.32,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "ETH-SWAP-USDT",
@@ -2719,8 +2455,8 @@
         "atr14": 22.35
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 4686965502.71,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 4684413146.45,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "PUMP2-SWAP-USDT",
@@ -2743,32 +2479,8 @@
         "atr14": 4.57143e-05
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 6636284.04,
-      "data_age_seconds": 4074
-    },
-    {
-      "symbol": "STRK-SWAP-USDT",
-      "direction": "LONG",
-      "timeframe": "15m",
-      "entry": 0.04572,
-      "stop_loss": 0.0445917857,
-      "take_profit_1": 0.0479764286,
-      "take_profit_2": 0.0491046429,
-      "risk_reward_target_1": 2.0,
-      "risk_percent": 2.468,
-      "risk_level": "MEDIUM",
-      "quality_score": 75,
-      "probability": null,
-      "probability_status": "NOT_CALIBRATED",
-      "indicators": {
-        "ema20": 0.0457820509,
-        "ema50": 0.0451302266,
-        "rsi14": 50.69,
-        "atr14": 0.0007521429
-      },
-      "candle_open_time": 1797669900000,
-      "quote_volume_24h": 10289179.1,
-      "data_age_seconds": 1373
+      "quote_volume_24h": 6534792.55,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "EGLD-SWAP-USDT",
@@ -2791,8 +2503,8 @@
         "atr14": 0.0475
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 12353514.01,
-      "data_age_seconds": 4073
+      "quote_volume_24h": 11417998.81,
+      "data_age_seconds": 6642
     },
     {
       "symbol": "AVAX-SWAP-USDT",
@@ -2815,8 +2527,8 @@
         "atr14": 0.1192142857
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 32891259.61,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 32543207.15,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "LTC-SWAP-USDT",
@@ -2839,8 +2551,32 @@
         "atr14": 0.9692857143
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 7919171.96,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 7897010.86,
+      "data_age_seconds": 21042
+    },
+    {
+      "symbol": "PONS-SWAP-USDT",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry": 0.153,
+      "stop_loss": 0.1476857143,
+      "take_profit_1": 0.1636285714,
+      "take_profit_2": 0.1689428571,
+      "risk_reward_target_1": 2.0,
+      "risk_percent": 3.473,
+      "risk_level": "HIGH",
+      "quality_score": 75,
+      "probability": null,
+      "probability_status": "NOT_CALIBRATED",
+      "indicators": {
+        "ema20": 0.1533475835,
+        "ema50": 0.1505276927,
+        "rsi14": 50.83,
+        "atr14": 0.0035428571
+      },
+      "candle_open_time": 1797672600000,
+      "quote_volume_24h": 5653166.2,
+      "data_age_seconds": 1242
     },
     {
       "symbol": "ADA-SWAP-USDT",
@@ -2863,8 +2599,8 @@
         "atr14": 0.0032071429
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 50183651.76,
-      "data_age_seconds": 18472
+      "quote_volume_24h": 48509004.28,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "LINK-SWAP-USDT",
@@ -2887,8 +2623,8 @@
         "atr14": 0.1937857143
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 6954976.26,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 6966659.13,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "ETH-SWAP-USDT",
@@ -2911,8 +2647,8 @@
         "atr14": 43.875
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 4686965502.71,
-      "data_age_seconds": 18472
+      "quote_volume_24h": 4684413146.45,
+      "data_age_seconds": 21041
     },
     {
       "symbol": "VVV-SWAP-USDT",
@@ -2935,8 +2671,8 @@
         "atr14": 0.9935714286
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 5760732.97,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 5731850.01,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "FIL-SWAP-USDT",
@@ -2959,8 +2695,8 @@
         "atr14": 0.01795
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 9832613.28,
-      "data_age_seconds": 18473
+      "quote_volume_24h": 9927222.69,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "INIT-SWAP-USDT",
@@ -2983,8 +2719,8 @@
         "atr14": 0.0153628571
       },
       "candle_open_time": 1797667200000,
-      "quote_volume_24h": 39980315.86,
-      "data_age_seconds": 4072
+      "quote_volume_24h": 41018678.28,
+      "data_age_seconds": 6641
     },
     {
       "symbol": "PONS-SWAP-USDT",
@@ -3007,8 +2743,8 @@
         "atr14": 0.0083
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 5585637.98,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 5653166.2,
+      "data_age_seconds": 21042
     },
     {
       "symbol": "FRAX-SWAP-USDT",
@@ -3031,20 +2767,20 @@
         "atr14": 0.0391928571
       },
       "candle_open_time": 1797652800000,
-      "quote_volume_24h": 8463344.56,
-      "data_age_seconds": 18474
+      "quote_volume_24h": 8094505.06,
+      "data_age_seconds": 21042
     }
   ],
   "interval_status": {
     "5m": {
       "ok": true,
       "scanned_symbols": 50,
-      "signals_count": 38
+      "signals_count": 28
     },
     "15m": {
       "ok": true,
       "scanned_symbols": 50,
-      "signals_count": 35
+      "signals_count": 34
     },
     "1h": {
       "ok": true,
