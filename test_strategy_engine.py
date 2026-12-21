@@ -1,6 +1,6 @@
 import unittest
 
-from strategy_engine import FRAMES_MS, STRATEGY_FAMILIES, _entry_plan, analyze_strategy
+from strategy_engine import FRAMES_MS, STRATEGY_FAMILIES, _entry_plan, _relative_strength_score, analyze_strategy
 
 
 def trend_bars(count=150):
@@ -46,6 +46,18 @@ class StrategyEngineTests(unittest.TestCase):
         self.assertGreater(plan["take_profit_2"], plan["take_profit_1"])
         self.assertGreaterEqual(plan["net_reward_risk"], 1.35)
         self.assertLessEqual(plan["risk_percent"], 3.0)
+
+
+    def test_relative_strength_matches_directional_context(self):
+        closes = [100.0 + i * (2.0 / 21.0) for i in range(22)]
+        btc = [[i, 1.0, 1.0, 1.0, 100.0 + i * (1.0 / 21.0), 1.0] for i in range(22)]
+        self.assertEqual(_relative_strength_score("LONG", closes, btc), 5)
+        self.assertEqual(_relative_strength_score("SHORT", closes, btc), -6)
+
+    def test_relative_strength_is_neutral_without_enough_btc_history(self):
+        closes = [100.0 + i for i in range(22)]
+        self.assertEqual(_relative_strength_score("LONG", closes, None), 0)
+        self.assertEqual(_relative_strength_score("SHORT", closes, []), 0)
 
     def test_historical_data_does_not_fabricate_flow_or_derivatives(self):
         result = analyze_strategy("ETH-SWAP-USDT", "15m", trend_bars())
