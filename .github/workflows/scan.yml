@@ -1,7 +1,7 @@
 name: NOVA public market scanner
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-worker-bootstrap]
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
@@ -27,7 +27,15 @@ jobs:
         run: python -m unittest -v test_strategy_engine.py
       - name: Scan Toobit public market data
         run: python scanner.py
+      - name: Upload development scan preview
+        if: github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-market-preview-${{ github.run_id }}
+          path: signals.json
+          retention-days: 7
       - name: Publish snapshot
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
