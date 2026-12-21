@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from math import abs as _abs, isfinite, sqrt
+from math import isfinite, sqrt
 from typing import Any
 
 FRAMES_MS = {"5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000}
