@@ -42,8 +42,10 @@ def is_crypto_contract(contract, listed_coins):
     return underlying in listed_coins and not (category_names & NON_CRYPTO_CATEGORIES)
 
 def is_fresh_candle(candle_open_time, now_ms, interval_ms, tolerance_ms=120_000):
-    age = now_ms - int(candle_open_time)
-    return 0 <= age <= (2 * interval_ms) + tolerance_ms
+    # The candle is considered fresh from its close, not its open.
+    candle_close_time = int(candle_open_time) + interval_ms
+    age_since_close = now_ms - candle_close_time
+    return 0 <= age_since_close <= interval_ms + tolerance_ms
 
 def score_setup(bars, side, fast, slow, momentum, atr):
     """Deterministic 0-100 ranking score; not a win-probability estimate."""
@@ -98,7 +100,8 @@ def analyze(symbol, frame, bars):
         "quality_score": quality, "quality_components": parts,
         "probability": None, "probability_status": "NOT_CALIBRATED",
         "indicators": {"ema20": round(fast, 10), "ema50": round(slow, 10), "rsi14": round(mom, 2), "atr14": round(atr, 10)},
-        "candle_open_time": int(bars[-1][0])
+        "candle_open_time": int(bars[-1][0]),
+        "candle_close_time": int(bars[-1][0]) + FRAMES[frame]
     }
 
 async def fetch(client, path, params=None):
@@ -133,7 +136,7 @@ async def scan_frame(client, frame):
                 signal = analyze(symbol, frame, data)
                 if not signal: return None
                 signal["quote_volume_24h"] = round(volume.get(symbol, 0), 2)
-                signal["data_age_seconds"] = max(0, (now - int(data[-1][0])) // 1000)
+                signal["data_age_seconds"] = max(0, (now - signal["candle_close_time"]) // 1000)
                 return signal
             except Exception:
                 return None
