@@ -1,0 +1,32 @@
+name: Validate Cloudflare Worker
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches: [cloudflare-worker-bootstrap]
+    paths:
+      - "src/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Wrangler
+        run: npm install
+      - name: Check JavaScript syntax
+        run: node --check src/index.js
+      - name: Validate Worker bundle
+        run: npx wrangler deploy --dry-run
