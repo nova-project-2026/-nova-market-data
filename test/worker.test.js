@@ -107,6 +107,8 @@ test("confirmed endpoint returns only confirmed signals", async () => {
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.deepEqual(body.signals.map(x => x.symbol), ["BTC-SWAP-USDT"]);
+  assert.equal(body.signals_count, 1);
+  assert.equal(body.confirmed_count, 1);
 });
 
 test("waiting endpoint returns only unconfirmed signals", async () => {
@@ -123,6 +125,8 @@ test("waiting endpoint returns only unconfirmed signals", async () => {
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.deepEqual(body.signals.map(x => x.symbol), ["ETH-SWAP-USDT", "SOL-SWAP-USDT"]);
+  assert.equal(body.signals_count, 2);
+  assert.equal(body.waiting_count, 2);
 });
 
 test("diagnostics endpoint excludes actionable signal payload", async () => {
