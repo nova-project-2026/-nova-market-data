@@ -7,6 +7,10 @@ on:
       - "package.json"
       - "package-lock.json"
       - "test/**"
+      - "scanner.py"
+      - "test_scanner.py"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
   push:
     branches: [cloudflare-worker-bootstrap]
     paths:
@@ -15,6 +19,10 @@ on:
       - "package.json"
       - "package-lock.json"
       - "test/**"
+      - "scanner.py"
+      - "test_scanner.py"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +38,14 @@ jobs:
         run: npm install
       - name: Run Worker unit tests
         run: npm test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scanner dependencies
+        run: pip install -r requirements.txt
+      - name: Run scanner unit tests
+        run: python -m unittest -v test_scanner.py
       - name: Check JavaScript syntax
         run: node --check src/index.js
       - name: Validate Worker bundle
