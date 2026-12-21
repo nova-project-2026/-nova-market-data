@@ -10,7 +10,7 @@ Public, read-only Toobit USDT-M perpetual market analysis.
 - Retains rejected entry-plan candidates and explicit rejection codes in the background `rejected_candidates` diagnostics.
 - Entry, structural stop, two targets, risk percentage and net reward/risk are returned when the plan passes feasibility checks.
 - Historical order flow, order-book spread and derivatives are not fabricated. Their absence is reflected in the score.
-- `quality_score` is a ranking score, not a calibrated win probability. `probability` remains null until statistically calibrated.
+- `quality_score` is a ranking score, not a calibrated win probability. `probability` remains null until statistically calibrated.\n- Cloud API exposes confirmed and waiting setups separately; rejected plans are available only from the diagnostics endpoint.
 - A provisional 0.16% round-trip cost assumption is used only for plan feasibility; actual fills, fees and funding can differ.
 - No account credentials, private API keys, balances, or order execution.
 
