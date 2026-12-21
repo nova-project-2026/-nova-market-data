@@ -23,7 +23,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Test scanner contract universe
         run: python -m unittest -v test_scanner.py
-      - name: Scan Toobit public market data
+      - name: Test five-family strategy engine\n        run: python -m unittest -v test_strategy_engine.py\n      - name: Scan Toobit public market data
         run: python scanner.py
       - name: Publish snapshot
         run: |
