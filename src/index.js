@@ -1,9 +1,10 @@
 const ORIGIN = "https://raw.githubusercontent.com/nova-project-2026/-nova-market-data/main";
+const MAX_SNAPSHOT_AGE_MS = 25 * 60 * 1000;
 
 const SOURCES = {
-  "/api/signals": { path: "/signals.json", ttl: 20 },
-  "/api/news": { path: "/news/events.json", ttl: 60 },
-  "/api/news/state": { path: "/news/state.json", ttl: 60 }
+  "/api/signals": { path: "/signals.json", ttl: 5, requireGeneratedAt: true },
+  "/api/news": { path: "/news/events.json", ttl: 10, requireGeneratedAt: true },
+  "/api/news/state": { path: "/news/state.json", ttl: 10, requireGeneratedAt: false }
 };
 
 function cors(headers = {}) {
@@ -30,62 +31,70 @@ function json(data, status = 200, extra = {}) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors() });
-    }
-
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
     if (request.method !== "GET" && request.method !== "HEAD") {
       return json({ ok: false, error: "method_not_allowed" }, 405, { allow: "GET, HEAD, OPTIONS" });
     }
-
     if (url.pathname === "/" || url.pathname === "/health") {
       return json({
-        service: "NOVA Market Edge",
-        ok: true,
-        mode: "read-only",
-        upstream: "GitHub raw public snapshots",
-        endpoints: Object.keys(SOURCES),
+        service: "NOVA Market Edge", ok: true, mode: "read-only",
+        upstream: "GitHub raw public snapshots", endpoints: Object.keys(SOURCES),
         generated_at: new Date().toISOString()
       });
     }
-
     const source = SOURCES[url.pathname];
     if (!source) return json({ ok: false, error: "not_found" }, 404);
 
-    const upstreamUrl = ORIGIN + source.path;
     try {
-      const upstream = await fetch(upstreamUrl, {
-        headers: { "accept": "application/json" },
+      const upstream = await fetch(ORIGIN + source.path, {
+        headers: { accept: "application/json" },
         cf: { cacheTtl: source.ttl, cacheEverything: true }
       });
-
       if (!upstream.ok) {
-        return json({
-          ok: false,
-          error: "upstream_unavailable",
-          upstream_status: upstream.status,
-          endpoint: url.pathname
-        }, 502, { "cache-control": "no-store" });
+        return json({ ok: false, error: "upstream_unavailable", upstream_status: upstream.status, endpoint: url.pathname }, 502);
+      }
+      const body = await upstream.text();
+      let payload;
+      try { payload = JSON.parse(body); }
+      catch { return json({ ok: false, error: "invalid_upstream_json", endpoint: url.pathname }, 502); }
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        return json({ ok: false, error: "invalid_upstream_schema", endpoint: url.pathname }, 502);
       }
 
-      const body = await upstream.text();
-      // Validate JSON before relaying it; never turn an upstream HTML error page into a successful API response.
-      JSON.parse(body);
+      let freshnessHeaders = {};
+      if (source.requireGeneratedAt) {
+        const generatedAt = Number(payload.generated_at);
+        if (!Number.isFinite(generatedAt) || generatedAt <= 0) {
+          return json({ ok: false, error: "snapshot_timestamp_missing", endpoint: url.pathname }, 502);
+        }
+        const ageMs = Date.now() - generatedAt;
+        if (ageMs < -5 * 60 * 1000) {
+          return json({ ok: false, error: "snapshot_timestamp_in_future", endpoint: url.pathname }, 502);
+        }
+        if (ageMs > MAX_SNAPSHOT_AGE_MS) {
+          return json({
+            ok: false, error: "snapshot_stale", endpoint: url.pathname,
+            generated_at: generatedAt, age_seconds: Math.floor(ageMs / 1000),
+            max_age_seconds: MAX_SNAPSHOT_AGE_MS / 1000
+          }, 503, { "retry-after": "60" });
+        }
+        freshnessHeaders = {
+          "x-nova-generated-at": String(generatedAt),
+          "x-nova-age-seconds": String(Math.max(0, Math.floor(ageMs / 1000))),
+          "x-nova-freshness": "fresh"
+        };
+      }
       return new Response(request.method === "HEAD" ? null : body, {
         status: 200,
         headers: cors({
           "content-type": "application/json; charset=utf-8",
-          "cache-control": `public, max-age=${source.ttl}, s-maxage=${source.ttl}`,
-          "x-nova-upstream": "github-raw"
+          "cache-control": "public, max-age=5, s-maxage=5",
+          "x-nova-upstream": "github-raw",
+          ...freshnessHeaders
         })
       });
-    } catch (error) {
-      return json({
-        ok: false,
-        error: "invalid_or_unreachable_upstream",
-        endpoint: url.pathname
-      }, 502);
+    } catch {
+      return json({ ok: false, error: "upstream_unreachable", endpoint: url.pathname }, 502);
     }
   }
 };
