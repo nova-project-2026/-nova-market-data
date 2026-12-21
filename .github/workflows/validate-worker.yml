@@ -6,6 +6,7 @@ on:
       - "wrangler.toml"
       - "package.json"
       - "package-lock.json"
+      - "test/**"
   push:
     branches: [cloudflare-worker-bootstrap]
     paths:
@@ -26,6 +27,8 @@ jobs:
           node-version: "22"
       - name: Install Wrangler
         run: npm install
+      - name: Run Worker unit tests
+        run: npm test
       - name: Check JavaScript syntax
         run: node --check src/index.js
       - name: Validate Worker bundle
