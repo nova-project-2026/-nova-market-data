@@ -188,7 +188,7 @@ async def scan_symbol(client, semaphore, symbol, btc_history, quote_volume, now_
         else:
             errors[frame] = error
 
-    signals = []
+    signals, rejected = [], []
     for frame, candles in history.items():
         higher_frames = {
             "5m": ("15m", "1h"),
@@ -216,7 +216,20 @@ async def scan_symbol(client, semaphore, symbol, btc_history, quote_volume, now_
             item = signal_payload(result, quote_volume.get(symbol, 0), now_ms)
             if item:
                 signals.append(item)
-    return signals, errors
+            else:
+                rejected.append({
+                    "symbol": result["symbol"],
+                    "timeframe": result["timeframe"],
+                    "direction": result["direction"],
+                    "strategy": result["strategy"],
+                    "regime": result["regime"],
+                    "quality_score": result["quality_score"],
+                    "entry_plan_rejection": result["entry_plan_rejection"],
+                    "pattern_complete": result["pattern_complete"],
+                    "candle_open_time": result["candle_open_time"],
+                    "candle_close_time": result["candle_close_time"],
+                })
+    return signals, errors, rejected
 
 
 async def main():
@@ -254,13 +267,15 @@ async def main():
             for symbol in selected
         ), return_exceptions=True)
 
-    signals, symbol_errors, frame_counts = [], {}, {frame: {"scanned_symbols": 0, "signals_count": 0, "errors": 0} for frame in FRAMES}
+    signals, rejected, symbol_errors = [], [], {}
+    frame_counts = {frame: {"scanned_symbols": 0, "signals_count": 0, "errors": 0} for frame in FRAMES}
     for symbol, result in zip(selected, results):
         if isinstance(result, BaseException):
             symbol_errors[symbol] = str(result)
             continue
-        found, errors = result
+        found, errors, rejected_found = result
         signals.extend(found)
+        rejected.extend(rejected_found)
         for frame in FRAMES:
             frame_counts[frame]["scanned_symbols"] += 1
             if frame in errors:
@@ -283,6 +298,8 @@ async def main():
         "minimum_quality": MINIMUM_QUALITY,
         "symbols_considered": len(selected),
         "signals_count": len(signals),
+        "rejected_candidate_count": len(rejected),
+        "rejected_candidates": rejected,
         "confirmed_count": sum(1 for x in signals if x["confirmed"]),
         "waiting_count": sum(1 for x in signals if not x["confirmed"]),
         "signals": signals,
