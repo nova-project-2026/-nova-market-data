@@ -22,3 +22,12 @@ The `news-feed.yml` GitHub Actions workflow collects public GDELT DOC 2.0 headli
 The Android app downloads only the prepared JSON file. It does not call GDELT, classify headlines, or maintain the cloud archive. GDELT `seendate` is an indexing/publication-time proxy, not a verified timestamp for when the underlying event occurred.
 
 The collector uses public data and requires no API key. GitHub scheduled runs can be delayed and GDELT may rate-limit requests; retry logic is enabled. A collection gap longer than 25 minutes resets the verified comparison window so the backtest will not treat unobserved periods as "no news".
+
+
+## Signal quality and freshness
+
+The scanner ranks candidates using five explicit components: EMA alignment (25 points), trend separation relative to ATR (20), RSI momentum fit (20), last-candle confirmation (15), and recent directional consistency (20). The score is a technical-confluence ranking only; it is not a win probability and has not been statistically calibrated. The minimum publication score is 75.
+
+The public scan schedule is five minutes. Active scans are not cancelled by a newer scheduled run; GitHub Actions can still delay scheduled jobs, so consumers must check the snapshot timestamp and per-timeframe status.
+
+The Cloudflare edge API rejects signal/news snapshots older than 25 minutes and reports freshness headers for valid snapshots. This is a fail-closed guard against presenting stale cloud data as current.
