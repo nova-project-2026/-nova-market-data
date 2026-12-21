@@ -1,31 +1,42 @@
 # NOVA Market Data
 
-Public read-only Toobit USDT perpetual market signal snapshots.
+Public, read-only Toobit USDT-M perpetual market analysis.
 
-- Scans 5m, 15m, 1h and 4h.
-- Market scan is scheduled every five minutes via GitHub Actions; scheduled runs can be delayed.
-- No exchange account credentials, private API keys, or order execution.
-- `quality_score` is a ranking score, not a calibrated win probability.
+- Scans 5m, 15m, 1h and 4h candles.
+- Runs the cloud five-family strategy engine: Trend Pullback, Breakout Retest, Liquidity Sweep Reversal, Range Mean Reversion and Momentum Continuation.
+- Scans up to 50 liquid crypto perpetual contracts, with BTC included for market context.
+- Uses exchange server time and excludes unfinished candles.
+- Publishes confirmed and waiting-for-confirmation setups separately through `confirmed` / `signal_state` fields.
+- Retains rejected entry-plan candidates and explicit rejection codes in the background `rejected_candidates` diagnostics.
+- Entry, structural stop, two targets, risk percentage and net reward/risk are returned when the plan passes feasibility checks.
+- Historical order flow, order-book spread and derivatives are not fabricated. Their absence is reflected in the score.
+- `quality_score` is a ranking score, not a calibrated win probability. `probability` remains null until statistically calibrated.
+- A provisional 0.16% round-trip cost assumption is used only for plan feasibility; actual fills, fees and funding can differ.
+- No account credentials, private API keys, balances, or order execution.
 
-Android/raw JSON endpoint:
+## Scanner operation
+
+The market scan is scheduled every five minutes via GitHub Actions. Scheduled jobs can be delayed, and the five-minute schedule is not a guaranteed real-time execution interval. The workflow runs regression tests before collecting data. It refuses to publish when every timeframe fails.
+
+The scanner obtains exchange time, contract metadata and the 24-hour ticker, then retrieves up to 260 closed candles per selected symbol and timeframe. It aligns higher-timeframe and BTC context to the decision candle close to avoid look-ahead.
+
+## Cloudflare edge API
+
+The Worker exposes:
+- `/health`
+- `/api/signals`
+- `/api/news`
+- `/api/news/state`
+
+It serves GitHub snapshots and rejects missing, future or stale timestamps. It does not itself run a persistent strategy process.
+
+## News feed
+
+The `news-feed.yml` workflow collects public economic, political and geopolitical headlines every 10 minutes, then publishes `news/events.json`, `news/events.jsonl` and `news/state.json`. GDELT timestamps are publication/indexing proxies, not verified event-occurrence times. Collection gaps reset verified coverage so missing observations are not falsely classified as no-news periods.
+
+## Data endpoints
+
+Raw market snapshot:
 https://raw.githubusercontent.com/nova-project-2026/-nova-market-data/main/signals.json
 
-## NOVA cloud news feed
-
-The `news-feed.yml` GitHub Actions workflow collects public GDELT DOC 2.0 headlines every 10 minutes, falls back to Google News RSS and direct official/publisher RSS feeds when GDELT or Google News rate-limit, classifies economic, political and geopolitical headlines, deduplicates them and publishes:
-
-- `news/events.json`: compact client feed with event timestamps and verified collection-coverage boundaries.
-- `news/events.jsonl`: rolling 14-day event archive.
-- `news/state.json`: continuity marker used to reset the claimed coverage window after collector outages.
-
-The Android app downloads only the prepared JSON file. It does not call GDELT, classify headlines, or maintain the cloud archive. GDELT `seendate` is an indexing/publication-time proxy, not a verified timestamp for when the underlying event occurred.
-
-The collector uses public data and requires no API key. GitHub scheduled runs can be delayed and GDELT may rate-limit requests; retry logic is enabled. A collection gap longer than 25 minutes resets the verified comparison window so the backtest will not treat unobserved periods as "no news".
-
-## Signal quality and freshness
-
-The scanner ranks candidates using five explicit components: EMA alignment (25 points), trend separation relative to ATR (20), RSI momentum fit (20), last-candle confirmation (15), and recent directional consistency (20). The score is a technical-confluence ranking only; it is not a win probability and has not been statistically calibrated. The minimum publication score is 75.
-
-The scanner removes the currently forming candle before analysis. Candle freshness is measured from the candle close, not its open; the latest closed candle is accepted only while its close age is within one interval plus a two-minute tolerance. The signal payload includes both candle open and close timestamps, plus age in seconds.
-
-The Cloudflare edge API rejects signal/news snapshots older than 25 minutes and reports freshness headers for valid snapshots. This is a fail-closed guard against presenting stale cloud data as current. It does not make the scheduled GitHub Actions scanner a continuously running real-time process.
+No Toobit account access or trading permissions are used.
