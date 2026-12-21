@@ -1,7 +1,28 @@
 import unittest
-from scanner import is_crypto_contract, is_fresh_candle, score_setup
+from scanner import is_crypto_contract, is_fresh_candle, score_setup, extract_market_universe, parse_quote_volume
 
 COINS = {"BTC", "ETH", "SOL"}
+
+
+class ToobitPayloadTests(unittest.TestCase):
+    def test_extracts_only_verified_usdt_crypto_perpetuals(self):
+        info = {
+            "contracts": [
+                {"symbol":"BTC-SWAP-USDT","status":"TRADING","underlying":"BTC","quoteAsset":"USDT","categories":["New","TradFi"]},
+                {"symbol":"XAU-SWAP-USDT","status":"TRADING","underlying":"XAU","quoteAsset":"USDT","categories":["TradFi"]},
+                {"symbol":"BTC-SWAP","status":"TRADING","underlying":"BTC","quoteAsset":"USDT"}
+            ],
+            "coins": [{"coinId":"BTC"},{"coinId":"ETH"}]
+        }
+        self.assertEqual(extract_market_universe(info), ["BTC-SWAP-USDT"])
+
+    def test_missing_coin_registry_fails_closed(self):
+        with self.assertRaises(RuntimeError):
+            extract_market_universe({"contracts": [{"symbol":"BTC-SWAP-USDT"}], "coins": []})
+
+    def test_quote_volume_parses_ticker_array(self):
+        payload = [{"s":"BTC-SWAP-USDT","qv":"123.45"},{"s":"ETH-SWAP-USDT","qv":"67"}]
+        self.assertEqual(parse_quote_volume(payload), {"BTC-SWAP-USDT":123.45,"ETH-SWAP-USDT":67.0})
 
 class ContractUniverseTests(unittest.TestCase):
     def test_accepts_latest_closed_candle_after_forming_bar_is_removed(self):
