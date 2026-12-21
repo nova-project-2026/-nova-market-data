@@ -109,20 +109,35 @@ async def fetch(client, path, params=None):
     response.raise_for_status()
     return response.json()
 
-async def scan_frame(client, frame):
-    info = await fetch(client, "/api/v1/exchangeInfo")
-    contracts = info.get("contracts", []) if isinstance(info, dict) else []
-    listed_coins = {str(x.get("coinId", "")).upper() for x in (info.get("coins", []) if isinstance(info, dict) else []) if isinstance(x, dict) and x.get("coinId")}
-    if not listed_coins:
-        raise RuntimeError("Toobit coin registry missing; refusing to publish an unverified universe.")
-    symbols = [x["symbol"] for x in contracts if is_crypto_contract(x, listed_coins)]
-    try:
-        ticks = rows(await fetch(client, "/quote/v1/contract/ticker/24hr"))
-        volume = {x.get("s"): float(x.get("qv", 0) or 0) for x in ticks if x.get("s")}
-    except Exception:
-        volume = {}
-    symbols.sort(key=lambda s: volume.get(s, 0), reverse=True)
-    selected = symbols[:50] if volume else symbols[:30]
+def extract_market_universe(info):
+    if not isinstance(info, dict):
+        raise RuntimeError("Toobit exchangeInfo response is not an object.")
+    contracts = info.get("contracts", [])
+    listed_coins = {
+        str(x.get("coinId", "")).upper()
+        for x in (info.get("coins", []) or [])
+        if isinstance(x, dict) and x.get("coinId")
+    }
+    if not isinstance(contracts, list) or not listed_coins:
+        raise RuntimeError("Toobit contracts/coin registry missing; refusing to publish an unverified universe.")
+    symbols = [
+        x["symbol"] for x in contracts
+        if isinstance(x, dict) and x.get("symbol") and is_crypto_contract(x, listed_coins)
+    ]
+    if not symbols:
+        raise RuntimeError("No verified USDT crypto perpetual contracts found in Toobit exchangeInfo.")
+    return symbols
+
+def parse_quote_volume(ticker_payload):
+    ticks = rows(ticker_payload)
+    return {
+        x.get("s"): float(x.get("qv", 0) or 0)
+        for x in ticks if isinstance(x, dict) and x.get("s")
+    }
+
+async def scan_frame(client, frame, symbols, volume):
+    ranked_symbols = sorted(symbols, key=lambda s: volume.get(s, 0), reverse=True)
+    selected = ranked_symbols[:50] if volume else ranked_symbols[:30]
     sem = asyncio.Semaphore(5)
     async def one(symbol):
         async with sem:
@@ -145,7 +160,19 @@ async def scan_frame(client, frame):
 
 async def main():
     async with httpx.AsyncClient(timeout=20) as client:
-        results = await asyncio.gather(*(scan_frame(client, f) for f in FRAMES), return_exceptions=True)
+        # Exchange metadata and the all-symbol ticker are shared across all
+        # four timeframes. The ticker endpoint has a substantially higher
+        # request weight when queried without a symbol.
+        info = await fetch(client, "/api/v1/exchangeInfo")
+        symbols = extract_market_universe(info)
+        try:
+            volume = parse_quote_volume(await fetch(client, "/quote/v1/contract/ticker/24hr"))
+        except Exception:
+            volume = {}
+        results = await asyncio.gather(
+            *(scan_frame(client, frame, symbols, volume) for frame in FRAMES),
+            return_exceptions=True
+        )
     signals, status, errors = [], {}, []
     for frame, result in zip(FRAMES, results):
         if isinstance(result, BaseException):
