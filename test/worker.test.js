@@ -28,7 +28,7 @@ test("non-GET request is rejected", async () => {
 });
 
 test("signals endpoint relays valid JSON and CORS headers", async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify({ signals: [] }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ generated_at: Date.now(), signals: [] }), { status: 200 });
   const response = await worker.fetch(new Request("https://nova.test/api/signals"));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), "*");
@@ -60,4 +60,33 @@ test("OPTIONS returns CORS preflight headers", async () => {
   const response = await worker.fetch(new Request("https://nova.test/api/signals", { method: "OPTIONS" }));
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("access-control-allow-methods"), "GET, HEAD, OPTIONS");
+});
+
+test("stale market snapshot is rejected instead of relayed", async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    generated_at: Date.now() - 26 * 60 * 1000,
+    signals: []
+  }), { status: 200 });
+  const response = await worker.fetch(new Request("https://nova.test/api/signals"));
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, "snapshot_stale");
+});
+
+test("fresh snapshot exposes generation age headers", async () => {
+  const generatedAt = Date.now() - 1000;
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    generated_at: generatedAt,
+    signals: []
+  }), { status: 200 });
+  const response = await worker.fetch(new Request("https://nova.test/api/signals"));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-nova-generated-at"), String(generatedAt));
+  assert.equal(response.headers.get("x-nova-freshness"), "fresh");
+});
+
+test("snapshot without generated_at is rejected", async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({ signals: [] }), { status: 200 });
+  const response = await worker.fetch(new Request("https://nova.test/api/signals"));
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).error, "snapshot_timestamp_missing");
 });
