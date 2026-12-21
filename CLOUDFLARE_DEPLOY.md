@@ -11,7 +11,7 @@ This repository includes a Cloudflare Worker entry point.
 - Deploy command: `npx wrangler deploy`
 - Environment variables/secrets: none required
 
-The Worker exposes `/health`, `/api/signals`, `/api/news` and `/api/news/state`. It is a read-only edge API; it does not access Toobit accounts, place orders, or store credentials.
+The Worker exposes `/health`, `/api/signals`, `/api/signals/confirmed`, `/api/signals/waiting`, `/api/diagnostics`, `/api/news` and `/api/news/state`. It is a read-only edge API; it does not access Toobit accounts, place orders, or store credentials.
 
 ## Processing architecture
 
