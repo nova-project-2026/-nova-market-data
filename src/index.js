@@ -89,9 +89,11 @@ export default {
       }
       let responsePayload = payload;
       if (source.view === "confirmed") {
-        responsePayload = { ...payload, signals: Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed === true) : [] };
+        const signals = Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed === true) : [];
+        responsePayload = { ...payload, signals, signals_count: signals.length, confirmed_count: signals.length };
       } else if (source.view === "waiting") {
-        responsePayload = { ...payload, signals: Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed !== true) : [] };
+        const signals = Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed !== true) : [];
+        responsePayload = { ...payload, signals, signals_count: signals.length, waiting_count: signals.length };
       } else if (source.view === "diagnostics") {
         responsePayload = {
           generated_at: payload.generated_at,
