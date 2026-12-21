@@ -288,6 +288,18 @@ def analyze_strategy(
         "risk_plan": -20 if plan is None else 10 if net_rr >= 1.8 else 4 if net_rr >= 1.4 else -10,
         "volatility": -8 if atr_pct > 2.4 else -4 if atr_pct < 0.15 else 4,
     }
+    relative_move = 0.0
+    if btc_candles and len(btc_candles) >= 22 and len(closes) >= 22:
+        btc_closes = [float(x[4]) for x in btc_candles[-22:]]
+        if btc_closes[0] > 0:
+            symbol_move = (closes[-1] / closes[-22] - 1.0) * 100.0
+            btc_relative_move = (btc_closes[-1] / btc_closes[0] - 1.0) * 100.0
+            relative_move = symbol_move - btc_relative_move
+    factors["relative_strength"] = (
+        (5 if relative_move >= 0.5 else -6 if relative_move <= -0.5 else 0)
+        if direction == "LONG"
+        else (5 if relative_move <= -0.5 else -6 if relative_move >= 0.5 else 0)
+    )
     score = max(0, min(100, 15 + sum(factors.values())))
     risk_ok = plan is not None and risk_pct <= 3.0 and net_rr >= 1.35
     confirmed = bool(setup["complete"] and not mtf_conflict and not btc_conflict and risk_ok and score >= min_score)
