@@ -2,7 +2,10 @@ const ORIGIN = "https://raw.githubusercontent.com/nova-project-2026/-nova-market
 const MAX_SNAPSHOT_AGE_MS = 25 * 60 * 1000;
 
 const SOURCES = {
-  "/api/signals": { path: "/signals.json", ttl: 5, requireGeneratedAt: true },
+  "/api/signals": { path: "/signals.json", ttl: 5, requireGeneratedAt: true, view: "all" },
+  "/api/signals/confirmed": { path: "/signals.json", ttl: 5, requireGeneratedAt: true, view: "confirmed" },
+  "/api/signals/waiting": { path: "/signals.json", ttl: 5, requireGeneratedAt: true, view: "waiting" },
+  "/api/diagnostics": { path: "/signals.json", ttl: 5, requireGeneratedAt: true, view: "diagnostics" },
   "/api/news": { path: "/news/events.json", ttl: 10, requireGeneratedAt: true },
   "/api/news/state": { path: "/news/state.json", ttl: 10, requireGeneratedAt: false }
 };
@@ -84,7 +87,22 @@ export default {
           "x-nova-freshness": "fresh"
         };
       }
-      return new Response(request.method === "HEAD" ? null : body, {
+      let responsePayload = payload;
+      if (source.view === "confirmed") {
+        responsePayload = { ...payload, signals: Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed === true) : [] };
+      } else if (source.view === "waiting") {
+        responsePayload = { ...payload, signals: Array.isArray(payload.signals) ? payload.signals.filter(x => x && x.confirmed !== true) : [] };
+      } else if (source.view === "diagnostics") {
+        responsePayload = {
+          generated_at: payload.generated_at,
+          rejected_candidate_count: Number(payload.rejected_candidate_count || 0),
+          rejected_candidates: Array.isArray(payload.rejected_candidates) ? payload.rejected_candidates : [],
+          interval_status: payload.interval_status || {},
+          symbol_errors: payload.symbol_errors || {}
+        };
+      }
+      const responseBody = source.view && source.view !== "all" ? JSON.stringify(responsePayload) : body;
+      return new Response(request.method === "HEAD" ? null : responseBody, {
         status: 200,
         headers: cors({
           "content-type": "application/json; charset=utf-8",
