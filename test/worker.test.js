@@ -47,3 +47,17 @@ test("invalid upstream JSON becomes 502", async () => {
   const response = await worker.fetch(new Request("https://nova.test/api/news/state"));
   assert.equal(response.status, 502);
 });
+
+test("HEAD returns headers without a response body", async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({ signals: [] }), { status: 200 });
+  const response = await worker.fetch(new Request("https://nova.test/api/signals", { method: "HEAD" }));
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "");
+  assert.equal(response.headers.get("content-type"), "application/json; charset=utf-8");
+});
+
+test("OPTIONS returns CORS preflight headers", async () => {
+  const response = await worker.fetch(new Request("https://nova.test/api/signals", { method: "OPTIONS" }));
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-methods"), "GET, HEAD, OPTIONS");
+});
