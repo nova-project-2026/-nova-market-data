@@ -1,0 +1,60 @@
+name: Validate Cloudflare Worker
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "test/**"
+      - "scanner.py"
+      - "test_scanner.py"
+      - "strategy_engine.py"
+      - "test_strategy_engine.py"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
+      - ".github/workflows/validate-worker.yml"
+  push:
+    branches: [cloudflare-worker-bootstrap]
+    paths:
+      - "src/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "test/**"
+      - "scanner.py"
+      - "test_scanner.py"
+      - "strategy_engine.py"
+      - "test_strategy_engine.py"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
+      - ".github/workflows/validate-worker.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Wrangler
+        run: npm install
+      - name: Run Worker unit tests
+        run: npm test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scanner dependencies
+        run: pip install -r requirements.txt
+      - name: Run scanner unit tests
+        run: python -m unittest -v test_scanner.py
+      - name: Run cloud strategy engine tests
+        run: python -m unittest -v test_strategy_engine.py
+      - name: Check JavaScript syntax
+        run: node --check src/index.js
+      - name: Validate Worker bundle
+        run: npx wrangler deploy --dry-run

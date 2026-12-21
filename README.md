@@ -1,24 +1,44 @@
 # NOVA Market Data
 
-Public read-only Toobit USDT perpetual market signal snapshots.
+Public, read-only Toobit USDT-M perpetual market analysis.
 
-- Scans 5m, 15m, 1h and 4h.
-- Runs every 15 minutes via GitHub Actions; can also be started manually.
-- No exchange account credentials, private API keys, or order execution.
-- `quality_score` is a ranking score, not a calibrated win probability.
+- Scans 5m, 15m, 1h and 4h candles.
+- Runs five strategy families: Trend Pullback, Breakout Retest, Liquidity Sweep Reversal, Range Mean Reversion and Momentum Continuation.
+- Scans up to 50 liquid crypto perpetual contracts, with BTC included for market context.
+- Uses exchange server time and excludes unfinished candles.
+- Publishes confirmed setups at score 68+ and waiting-for-confirmation setups at score 55+ separately; weaker setups stay in diagnostics.
+- Retains rejected entry-plan candidates and explicit rejection codes in background diagnostics.
+- Provides entry, structural stop, two targets, risk percentage and net reward/risk when a plan passes feasibility checks.
+- Does not fabricate historical order flow, order-book spread or derivatives data.
+- `quality_score` is a ranking score, not a calibrated win probability. `probability` remains null until statistically calibrated.
+- A provisional 0.16% round-trip cost assumption is used only for plan feasibility; actual fills, fees and funding can differ.
+- No account credentials, private API keys, balances, or order execution.
 
-Android/raw JSON endpoint:
+## Scanner operation
+
+The market scan is scheduled every five minutes via GitHub Actions. Scheduled jobs can be delayed; this is not a guaranteed real-time execution interval. The workflow runs regression tests before collecting data and refuses to publish when every timeframe fails.
+
+The scanner obtains exchange server time, contract metadata and the 24-hour ticker, then retrieves up to 260 closed candles per selected symbol and timeframe. It aligns higher-timeframe and BTC context to each decision candle close to avoid look-ahead.
+
+## Cloudflare edge API
+
+- `/health`
+- `/api/signals` — all current cloud setups
+- `/api/signals/confirmed` — confirmed setups only
+- `/api/signals/waiting` — waiting-for-confirmation setups only
+- `/api/diagnostics` — rejected candidate reasons and scanner health
+- `/api/news`
+- `/api/news/state`
+
+The Worker serves snapshots and rejects missing, future or stale timestamps. It does not run a persistent strategy process.
+
+## News feed
+
+The news collector runs on a requested ten-minute schedule and publishes `news/events.json`, `news/events.jsonl` and `news/state.json`. GDELT timestamps are publication/indexing proxies, not verified event-occurrence times. Collection gaps reset verified coverage so missing observations are not falsely classified as no-news periods.
+
+## Data endpoint
+
+Raw market snapshot:
 https://raw.githubusercontent.com/nova-project-2026/-nova-market-data/main/signals.json
 
-
-## NOVA cloud news feed
-
-The `news-feed.yml` GitHub Actions workflow collects public GDELT DOC 2.0 headlines every 10 minutes, falls back to Google News RSS and direct official/publisher RSS feeds when GDELT or Google News rate-limit, classifies economic, political and geopolitical headlines, deduplicates them and publishes:
-
-- `news/events.json`: compact client feed with event timestamps and verified collection-coverage boundaries.
-- `news/events.jsonl`: rolling 14-day event archive.
-- `news/state.json`: continuity marker used to reset the claimed coverage window after collector outages.
-
-The Android app downloads only the prepared JSON file. It does not call GDELT, classify headlines, or maintain the cloud archive. GDELT `seendate` is an indexing/publication-time proxy, not a verified timestamp for when the underlying event occurred.
-
-The collector uses public data and requires no API key. GitHub scheduled runs can be delayed and GDELT may rate-limit requests; retry logic is enabled. A collection gap longer than 25 minutes resets the verified comparison window so the backtest will not treat unobserved periods as "no news".
+No Toobit account access or trading permissions are used.

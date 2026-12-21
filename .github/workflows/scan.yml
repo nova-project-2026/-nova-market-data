@@ -1,15 +1,15 @@
 name: NOVA public market scanner
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-worker-bootstrap]
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 permissions:
   contents: write
 concurrency:
   group: nova-public-scan
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -23,9 +23,38 @@ jobs:
         run: pip install -r requirements.txt
       - name: Test scanner contract universe
         run: python -m unittest -v test_scanner.py
+      - name: Test five-family strategy engine
+        run: python -m unittest -v test_strategy_engine.py
       - name: Scan Toobit public market data
         run: python scanner.py
+      - name: Print scan result summary
+        run: |
+          python - <<'PY'
+          import json
+          with open("signals.json", encoding="utf-8") as file:
+              data = json.load(file)
+          print("symbols_considered:", data.get("symbols_considered"))
+          print("confirmed_count:", data.get("confirmed_count"))
+          print("waiting_count:", data.get("waiting_count"))
+          print("rejected_candidate_count:", data.get("rejected_candidate_count"))
+          for item in data.get("signals", []):
+              print(
+                  item.get("symbol"), item.get("direction"), item.get("timeframe"),
+                  item.get("strategy"), item.get("signal_state"),
+                  "score=", item.get("quality_score"),
+                  "risk%=", item.get("risk_percent"),
+                  "netRR=", item.get("net_reward_risk")
+              )
+          PY
+      - name: Upload development scan preview
+        if: github.ref_name != 'main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-market-preview-${{ github.run_id }}
+          path: signals.json
+          retention-days: 7
       - name: Publish snapshot
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
