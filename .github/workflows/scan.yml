@@ -27,6 +27,25 @@ jobs:
         run: python -m unittest -v test_strategy_engine.py
       - name: Scan Toobit public market data
         run: python scanner.py
+      - name: Print scan result summary
+        run: |
+          python - <<'PY'
+          import json
+          with open("signals.json", encoding="utf-8") as file:
+              data = json.load(file)
+          print("symbols_considered:", data.get("symbols_considered"))
+          print("confirmed_count:", data.get("confirmed_count"))
+          print("waiting_count:", data.get("waiting_count"))
+          print("rejected_candidate_count:", data.get("rejected_candidate_count"))
+          for item in data.get("signals", []):
+              print(
+                  item.get("symbol"), item.get("direction"), item.get("timeframe"),
+                  item.get("strategy"), item.get("signal_state"),
+                  "score=", item.get("quality_score"),
+                  "risk%=", item.get("risk_percent"),
+                  "netRR=", item.get("net_reward_risk")
+              )
+          PY
       - name: Upload development scan preview
         if: github.ref_name != 'main'
         uses: actions/upload-artifact@v4
