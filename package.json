@@ -5,7 +5,8 @@
   "description": "Read-only edge API for NOVA public market and news snapshots",
   "scripts": {
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "test": "node --test"
   },
   "devDependencies": {
     "wrangler": "^4.54.0"
