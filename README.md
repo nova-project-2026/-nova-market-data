@@ -6,7 +6,7 @@ Public, read-only Toobit USDT-M perpetual market analysis.
 - Runs five strategy families: Trend Pullback, Breakout Retest, Liquidity Sweep Reversal, Range Mean Reversion and Momentum Continuation.
 - Scans up to 50 liquid crypto perpetual contracts, with BTC included for market context.
 - Uses exchange server time and excludes unfinished candles.
-- Publishes confirmed and waiting-for-confirmation setups separately.
+- Publishes confirmed setups at score 68+ and waiting-for-confirmation setups at score 55+ separately; weaker setups stay in diagnostics.
 - Retains rejected entry-plan candidates and explicit rejection codes in background diagnostics.
 - Provides entry, structural stop, two targets, risk percentage and net reward/risk when a plan passes feasibility checks.
 - Does not fabricate historical order flow, order-book spread or derivatives data.
