@@ -28,11 +28,12 @@ test("non-GET request is rejected", async () => {
 });
 
 test("signals endpoint relays valid JSON and CORS headers", async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify({ generated_at: Date.now(), signals: [] }), { status: 200 });
+  const payload = { generated_at: Date.now(), signals: [] };
+  globalThis.fetch = async () => new Response(JSON.stringify(payload), { status: 200 });
   const response = await worker.fetch(new Request("https://nova.test/api/signals"));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), "*");
-  assert.deepEqual(await response.json(), { signals: [] });
+  assert.deepEqual(await response.json(), payload);
 });
 
 test("upstream failure becomes 502", async () => {
@@ -49,11 +50,12 @@ test("invalid upstream JSON becomes 502", async () => {
 });
 
 test("HEAD returns headers without a response body", async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify({ signals: [] }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ generated_at: Date.now(), signals: [] }), { status: 200 });
   const response = await worker.fetch(new Request("https://nova.test/api/signals", { method: "HEAD" }));
   assert.equal(response.status, 200);
   assert.equal(await response.text(), "");
   assert.equal(response.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.equal(response.headers.get("x-nova-freshness"), "fresh");
 });
 
 test("OPTIONS returns CORS preflight headers", async () => {
