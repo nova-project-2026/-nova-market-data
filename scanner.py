@@ -11,6 +11,7 @@ from strategy_engine import FRAMES_MS, analyze_strategy
 BASE = "https://api.toobit.com"
 FRAMES = {"5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000}
 MINIMUM_QUALITY = 68
+MINIMUM_WAITING_QUALITY = 55
 MAX_SYMBOLS = 50
 REQUEST_CONCURRENCY = 8
 HISTORY_LIMIT = 260
@@ -136,6 +137,8 @@ def signal_payload(signal, quote_volume, now_ms):
     plan = signal.get("entry_plan") or {}
     if not plan:
         return None
+    if not signal.get("confirmed") and int(signal.get("quality_score", 0)) < MINIMUM_WAITING_QUALITY:
+        return None
     age = max(0, (now_ms - int(signal["candle_close_time"])) // 1000)
     risk_pct = float(plan["risk_percent"])
     return {
@@ -224,7 +227,9 @@ async def scan_symbol(client, semaphore, symbol, btc_history, quote_volume, now_
                     "strategy": result["strategy"],
                     "regime": result["regime"],
                     "quality_score": result["quality_score"],
-                    "entry_plan_rejection": result["entry_plan_rejection"],
+                    "entry_plan_rejection": result["entry_plan_rejection"] or (
+                        "LOW_QUALITY_SCORE" if result["quality_score"] < MINIMUM_WAITING_QUALITY else "NO_PUBLISHABLE_PLAN"
+                    ),
                     "pattern_complete": result["pattern_complete"],
                     "candle_open_time": result["candle_open_time"],
                     "candle_close_time": result["candle_close_time"],
@@ -296,6 +301,7 @@ async def main():
         "exchange_server_time": now_ms,
         "intervals": list(FRAMES),
         "minimum_quality": MINIMUM_QUALITY,
+        "minimum_waiting_quality": MINIMUM_WAITING_QUALITY,
         "symbols_considered": len(selected),
         "signals_count": len(signals),
         "rejected_candidate_count": len(rejected),
