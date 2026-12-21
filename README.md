@@ -3,13 +3,12 @@
 Public read-only Toobit USDT perpetual market signal snapshots.
 
 - Scans 5m, 15m, 1h and 4h.
-- Runs every 15 minutes via GitHub Actions; can also be started manually.
+- Market scan is scheduled every five minutes via GitHub Actions; scheduled runs can be delayed.
 - No exchange account credentials, private API keys, or order execution.
 - `quality_score` is a ranking score, not a calibrated win probability.
 
 Android/raw JSON endpoint:
 https://raw.githubusercontent.com/nova-project-2026/-nova-market-data/main/signals.json
-
 
 ## NOVA cloud news feed
 
@@ -23,11 +22,10 @@ The Android app downloads only the prepared JSON file. It does not call GDELT, c
 
 The collector uses public data and requires no API key. GitHub scheduled runs can be delayed and GDELT may rate-limit requests; retry logic is enabled. A collection gap longer than 25 minutes resets the verified comparison window so the backtest will not treat unobserved periods as "no news".
 
-
 ## Signal quality and freshness
 
 The scanner ranks candidates using five explicit components: EMA alignment (25 points), trend separation relative to ATR (20), RSI momentum fit (20), last-candle confirmation (15), and recent directional consistency (20). The score is a technical-confluence ranking only; it is not a win probability and has not been statistically calibrated. The minimum publication score is 75.
 
-The public scan schedule is five minutes. Active scans are not cancelled by a newer scheduled run; GitHub Actions can still delay scheduled jobs, so consumers must check the snapshot timestamp and per-timeframe status.
+The scanner removes the currently forming candle before analysis. Candle freshness is measured from the candle close, not its open; the latest closed candle is accepted only while its close age is within one interval plus a two-minute tolerance. The signal payload includes both candle open and close timestamps, plus age in seconds.
 
-The Cloudflare edge API rejects signal/news snapshots older than 25 minutes and reports freshness headers for valid snapshots. This is a fail-closed guard against presenting stale cloud data as current.
+The Cloudflare edge API rejects signal/news snapshots older than 25 minutes and reports freshness headers for valid snapshots. This is a fail-closed guard against presenting stale cloud data as current. It does not make the scheduled GitHub Actions scanner a continuously running real-time process.
