@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798006458024,
-  "exchange_server_time": 1798006458024,
+  "generated_at": 1798010245163,
+  "exchange_server_time": 1798010245163,
   "intervals": [
     "5m",
     "15m",
@@ -12,46 +12,106 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 0,
-  "rejected_candidate_count": 5,
+  "rejected_candidate_count": 15,
   "rejected_candidates": [
     {
-      "symbol": "LTC-SWAP-USDT",
+      "symbol": "BTC-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "LONG",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 31,
+      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "pattern_complete": true,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "HYPE-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "LONG",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "pattern_complete": false,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "BTW-SWAP-USDT",
       "timeframe": "5m",
       "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": false,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "STRK-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "SHORT",
+      "strategy": "Range Mean Reversion",
+      "regime": "RANGE",
+      "quality_score": 33,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": true,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "BMT-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 44,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": true,
+      "candle_open_time": 1798009200000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "BMT-SWAP-USDT",
+      "timeframe": "1h",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 29,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": false,
+      "candle_open_time": 1798005600000,
+      "candle_close_time": 1798009200000
+    },
+    {
+      "symbol": "MIRA-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "pattern_complete": false,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "ONDO-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "LONG",
       "strategy": "Liquidity Sweep Reversal",
       "regime": "RANGE",
       "quality_score": 0,
       "entry_plan_rejection": "NET_RR_TOO_LOW",
       "pattern_complete": false,
-      "candle_open_time": 1798005900000,
-      "candle_close_time": 1798006200000
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
     },
     {
-      "symbol": "LTC-SWAP-USDT",
-      "timeframe": "1h",
-      "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "RANGE",
-      "quality_score": 8,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": false,
-      "candle_open_time": 1798002000000,
-      "candle_close_time": 1798005600000
-    },
-    {
-      "symbol": "TRUMP-SWAP-USDT",
-      "timeframe": "5m",
-      "direction": "SHORT",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "MIXED",
-      "quality_score": 31,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798005900000,
-      "candle_close_time": 1798006200000
-    },
-    {
-      "symbol": "FRAX-SWAP-USDT",
+      "symbol": "UNI-SWAP-USDT",
       "timeframe": "5m",
       "direction": "LONG",
       "strategy": "Range Mean Reversion",
@@ -59,20 +119,80 @@
       "quality_score": 23,
       "entry_plan_rejection": "NET_RR_TOO_LOW",
       "pattern_complete": true,
-      "candle_open_time": 1798005900000,
-      "candle_close_time": 1798006200000
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
     },
     {
-      "symbol": "LIT2-SWAP-USDT",
-      "timeframe": "1h",
+      "symbol": "GTC-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 44,
+      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "pattern_complete": true,
+      "candle_open_time": 1798009200000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "ALGO-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 36,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": true,
+      "candle_open_time": 1798009200000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "RIVER-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": false,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "RIVER-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 34,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": true,
+      "candle_open_time": 1798009200000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "FIL-SWAP-USDT",
+      "timeframe": "5m",
       "direction": "LONG",
       "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 31,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "quality_score": 23,
+      "entry_plan_rejection": "NET_RR_TOO_LOW",
       "pattern_complete": true,
-      "candle_open_time": 1798002000000,
-      "candle_close_time": 1798005600000
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
+    },
+    {
+      "symbol": "TRUMP-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "pattern_complete": false,
+      "candle_open_time": 1798009800000,
+      "candle_close_time": 1798010100000
     }
   ],
   "confirmed_count": 0,
@@ -82,46 +202,25 @@
     "5m": {
       "scanned_symbols": 50,
       "signals_count": 0,
-      "errors": 4
+      "errors": 0
     },
     "15m": {
       "scanned_symbols": 50,
       "signals_count": 0,
-      "errors": 3
+      "errors": 0
     },
     "1h": {
       "scanned_symbols": 50,
       "signals_count": 0,
-      "errors": 2
+      "errors": 0
     },
     "4h": {
       "scanned_symbols": 50,
       "signals_count": 0,
-      "errors": 1
+      "errors": 0
     }
   },
-  "symbol_errors": {
-    "BTC-SWAP-USDT": {
-      "5m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=BTC-SWAP-USDT&interval=5m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
-    },
-    "ETH-SWAP-USDT": {
-      "5m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=ETH-SWAP-USDT&interval=5m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
-    },
-    "SOL-SWAP-USDT": {
-      "15m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=SOL-SWAP-USDT&interval=15m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
-      "1h": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=SOL-SWAP-USDT&interval=1h&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
-      "4h": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=SOL-SWAP-USDT&interval=4h&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
-    },
-    "XRP-SWAP-USDT": {
-      "5m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=XRP-SWAP-USDT&interval=5m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
-      "15m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=XRP-SWAP-USDT&interval=15m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
-    },
-    "ALGO-SWAP-USDT": {
-      "5m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=ALGO-SWAP-USDT&interval=5m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
-      "15m": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=ALGO-SWAP-USDT&interval=15m&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502",
-      "1h": "Server error '502 Bad Gateway' for url 'https://api.toobit.com/quote/v1/klines?symbol=ALGO-SWAP-USDT&interval=1h&endTime=1798006458024&limit=260'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
-    }
-  },
+  "symbol_errors": {},
   "strategy_families": [
     "Trend Pullback",
     "Breakout Retest",
