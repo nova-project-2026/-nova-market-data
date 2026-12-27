@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798346084298,
-  "exchange_server_time": 1798346084298,
+  "generated_at": 1798348850751,
+  "exchange_server_time": 1798348850751,
   "intervals": [
     "5m",
     "15m",
@@ -12,43 +12,31 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 0,
-  "rejected_candidate_count": 8,
+  "rejected_candidate_count": 5,
   "rejected_candidates": [
     {
-      "symbol": "ADA-SWAP-USDT",
-      "timeframe": "1h",
+      "symbol": "SKYAI-SWAP-USDT",
+      "timeframe": "15m",
       "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
+      "strategy": "Breakout Retest",
       "regime": "MIXED",
-      "quality_score": 34,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "quality_score": 21,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
       "pattern_complete": false,
-      "candle_open_time": 1798340400000,
-      "candle_close_time": 1798344000000
+      "candle_open_time": 1798347600000,
+      "candle_close_time": 1798348500000
     },
     {
-      "symbol": "TAO-SWAP-USDT",
-      "timeframe": "5m",
+      "symbol": "DOGE-SWAP-USDT",
+      "timeframe": "1h",
       "direction": "SHORT",
       "strategy": "Breakout Retest",
       "regime": "MIXED",
       "quality_score": 21,
       "entry_plan_rejection": "NO_TARGET_ROOM",
       "pattern_complete": false,
-      "candle_open_time": 1798345500000,
-      "candle_close_time": 1798345800000
-    },
-    {
-      "symbol": "TAO-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 45,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": false,
-      "candle_open_time": 1798344900000,
-      "candle_close_time": 1798345800000
+      "candle_open_time": 1798344000000,
+      "candle_close_time": 1798347600000
     },
     {
       "symbol": "AT-SWAP-USDT",
@@ -59,56 +47,32 @@
       "quality_score": 49,
       "entry_plan_rejection": "LOW_QUALITY_SCORE",
       "pattern_complete": true,
-      "candle_open_time": 1798345500000,
-      "candle_close_time": 1798345800000
+      "candle_open_time": 1798348500000,
+      "candle_close_time": 1798348800000
     },
     {
-      "symbol": "WLD-SWAP-USDT",
+      "symbol": "FOGO-SWAP-USDT",
       "timeframe": "1h",
-      "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "RANGE",
-      "quality_score": 3,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798340400000,
-      "candle_close_time": 1798344000000
-    },
-    {
-      "symbol": "BLESS-SWAP-USDT",
-      "timeframe": "5m",
-      "direction": "LONG",
+      "direction": "SHORT",
       "strategy": "Breakout Retest",
-      "regime": "RANGE",
-      "quality_score": 5,
-      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
       "pattern_complete": false,
-      "candle_open_time": 1798345500000,
-      "candle_close_time": 1798345800000
+      "candle_open_time": 1798344000000,
+      "candle_close_time": 1798347600000
     },
     {
-      "symbol": "QNT-SWAP-USDT",
+      "symbol": "PUMP2-SWAP-USDT",
       "timeframe": "1h",
-      "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "RANGE",
-      "quality_score": 3,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798340400000,
-      "candle_close_time": 1798344000000
-    },
-    {
-      "symbol": "CAPAPP-SWAP-USDT",
-      "timeframe": "5m",
       "direction": "SHORT",
       "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 29,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798345500000,
-      "candle_close_time": 1798345800000
+      "quality_score": 24,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": false,
+      "candle_open_time": 1798344000000,
+      "candle_close_time": 1798347600000
     }
   ],
   "confirmed_count": 0,
