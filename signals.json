@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798495098630,
-  "exchange_server_time": 1798495098630,
+  "generated_at": 1798496975118,
+  "exchange_server_time": 1798496975118,
   "intervals": [
     "5m",
     "15m",
@@ -12,7 +12,7 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 0,
-  "rejected_candidate_count": 10,
+  "rejected_candidate_count": 8,
   "rejected_candidates": [
     {
       "symbol": "XRP-SWAP-USDT",
@@ -39,6 +39,18 @@
       "candle_close_time": 1798488000000
     },
     {
+      "symbol": "ZEC-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "LONG",
+      "strategy": "Liquidity Sweep Reversal",
+      "regime": "MIXED",
+      "quality_score": 25,
+      "entry_plan_rejection": "NET_RR_TOO_LOW",
+      "pattern_complete": true,
+      "candle_open_time": 1798496400000,
+      "candle_close_time": 1798496700000
+    },
+    {
       "symbol": "NEAR-SWAP-USDT",
       "timeframe": "4h",
       "direction": "SHORT",
@@ -53,14 +65,14 @@
     {
       "symbol": "PIEVERSE-SWAP-USDT",
       "timeframe": "15m",
-      "direction": "LONG",
-      "strategy": "Breakout Retest",
+      "direction": "SHORT",
+      "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 25,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
-      "pattern_complete": false,
-      "candle_open_time": 1798493400000,
-      "candle_close_time": 1798494300000
+      "quality_score": 43,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": true,
+      "candle_open_time": 1798495200000,
+      "candle_close_time": 1798496100000
     },
     {
       "symbol": "ENA-SWAP-USDT",
@@ -77,38 +89,14 @@
     {
       "symbol": "VVV-SWAP-USDT",
       "timeframe": "1h",
-      "direction": "SHORT",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "MIXED",
-      "quality_score": 51,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": true,
-      "candle_open_time": 1798488000000,
-      "candle_close_time": 1798491600000
-    },
-    {
-      "symbol": "TAO-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "SHORT",
-      "strategy": "Range Mean Reversion",
-      "regime": "RANGE",
-      "quality_score": 41,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798493400000,
-      "candle_close_time": 1798494300000
-    },
-    {
-      "symbol": "BANANA-SWAP-USDT",
-      "timeframe": "5m",
       "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
+      "strategy": "Breakout Retest",
       "regime": "MIXED",
-      "quality_score": 34,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": false,
-      "candle_open_time": 1798494600000,
-      "candle_close_time": 1798494900000
+      "quality_score": 14,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": true,
+      "candle_open_time": 1798491600000,
+      "candle_close_time": 1798495200000
     },
     {
       "symbol": "WLD-SWAP-USDT",
@@ -121,18 +109,6 @@
       "pattern_complete": false,
       "candle_open_time": 1798473600000,
       "candle_close_time": 1798488000000
-    },
-    {
-      "symbol": "SAHARA-SWAP-USDT",
-      "timeframe": "1h",
-      "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "MIXED",
-      "quality_score": 22,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": false,
-      "candle_open_time": 1798488000000,
-      "candle_close_time": 1798491600000
     }
   ],
   "confirmed_count": 0,
