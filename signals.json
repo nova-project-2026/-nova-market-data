@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798578015324,
-  "exchange_server_time": 1798578015324,
+  "generated_at": 1798580038532,
+  "exchange_server_time": 1798580038532,
   "intervals": [
     "5m",
     "15m",
@@ -12,20 +12,8 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 0,
-  "rejected_candidate_count": 11,
+  "rejected_candidate_count": 10,
   "rejected_candidates": [
-    {
-      "symbol": "SOL-SWAP-USDT",
-      "timeframe": "5m",
-      "direction": "SHORT",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "RANGE",
-      "quality_score": 13,
-      "entry_plan_rejection": "NET_RR_TOO_LOW",
-      "pattern_complete": true,
-      "candle_open_time": 1798577700000,
-      "candle_close_time": 1798578000000
-    },
     {
       "symbol": "XRP-SWAP-USDT",
       "timeframe": "4h",
@@ -75,18 +63,6 @@
       "candle_close_time": 1798578000000
     },
     {
-      "symbol": "ICNT-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "LONG",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "MIXED",
-      "quality_score": 35,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": true,
-      "candle_open_time": 1798577100000,
-      "candle_close_time": 1798578000000
-    },
-    {
       "symbol": "AVAX-SWAP-USDT",
       "timeframe": "1h",
       "direction": "SHORT",
@@ -111,16 +87,28 @@
       "candle_close_time": 1798578000000
     },
     {
-      "symbol": "RIVER-SWAP-USDT",
-      "timeframe": "5m",
+      "symbol": "EDEN-SWAP-USDT",
+      "timeframe": "15m",
       "direction": "LONG",
+      "strategy": "Liquidity Sweep Reversal",
+      "regime": "MIXED",
+      "quality_score": 34,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": false,
+      "candle_open_time": 1798578900000,
+      "candle_close_time": 1798579800000
+    },
+    {
+      "symbol": "INIT-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "SHORT",
       "strategy": "Breakout Retest",
       "regime": "MIXED",
-      "quality_score": 24,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
-      "pattern_complete": true,
-      "candle_open_time": 1798577700000,
-      "candle_close_time": 1798578000000
+      "quality_score": 51,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": false,
+      "candle_open_time": 1798579500000,
+      "candle_close_time": 1798579800000
     },
     {
       "symbol": "LINK-SWAP-USDT",
