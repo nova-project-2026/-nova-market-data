@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798816673220,
-  "exchange_server_time": 1798816673220,
+  "generated_at": 1798819158654,
+  "exchange_server_time": 1798819158654,
   "intervals": [
     "5m",
     "15m",
@@ -12,7 +12,7 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 1,
-  "rejected_candidate_count": 8,
+  "rejected_candidate_count": 5,
   "rejected_candidates": [
     {
       "symbol": "ADA-SWAP-USDT",
@@ -28,63 +28,39 @@
     },
     {
       "symbol": "ENJ-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "strategy": "Range Mean Reversion",
+      "regime": "RANGE",
+      "quality_score": 38,
+      "entry_plan_rejection": "NET_RR_TOO_LOW",
+      "pattern_complete": true,
+      "candle_open_time": 1798817400000,
+      "candle_close_time": 1798818300000
+    },
+    {
+      "symbol": "ENA-SWAP-USDT",
       "timeframe": "5m",
       "direction": "SHORT",
       "strategy": "Breakout Retest",
       "regime": "MIXED",
-      "quality_score": 16,
-      "entry_plan_rejection": "NO_TARGET_ROOM",
+      "quality_score": 45,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
       "pattern_complete": false,
-      "candle_open_time": 1798816200000,
-      "candle_close_time": 1798816500000
-    },
-    {
-      "symbol": "TRIA-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 9,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
-      "pattern_complete": false,
-      "candle_open_time": 1798815600000,
-      "candle_close_time": 1798816500000
-    },
-    {
-      "symbol": "PIEVERSE-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "LONG",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 25,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
-      "pattern_complete": false,
-      "candle_open_time": 1798815600000,
-      "candle_close_time": 1798816500000
-    },
-    {
-      "symbol": "1000PEPE-SWAP-USDT",
-      "timeframe": "15m",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 42,
-      "entry_plan_rejection": "NO_TARGET_ROOM",
-      "pattern_complete": true,
-      "candle_open_time": 1798815600000,
-      "candle_close_time": 1798816500000
+      "candle_open_time": 1798818600000,
+      "candle_close_time": 1798818900000
     },
     {
       "symbol": "SPELL-SWAP-USDT",
-      "timeframe": "5m",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 48,
+      "quality_score": 34,
       "entry_plan_rejection": "LOW_QUALITY_SCORE",
       "pattern_complete": false,
-      "candle_open_time": 1798816200000,
-      "candle_close_time": 1798816500000
+      "candle_open_time": 1798817400000,
+      "candle_close_time": 1798818300000
     },
     {
       "symbol": "FLUID-SWAP-USDT",
@@ -97,18 +73,6 @@
       "pattern_complete": true,
       "candle_open_time": 1798812000000,
       "candle_close_time": 1798815600000
-    },
-    {
-      "symbol": "BAN-SWAP-USDT",
-      "timeframe": "5m",
-      "direction": "SHORT",
-      "strategy": "Liquidity Sweep Reversal",
-      "regime": "MIXED",
-      "quality_score": 33,
-      "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": true,
-      "candle_open_time": 1798816200000,
-      "candle_close_time": 1798816500000
     }
   ],
   "confirmed_count": 0,
@@ -166,10 +130,10 @@
         "SHORT"
       ],
       "btc_context_move_pct": -0.402,
-      "quote_volume_24h": 6338485.97,
+      "quote_volume_24h": 6287495.82,
       "candle_open_time": 1798812000000,
       "candle_close_time": 1798815600000,
-      "data_age_seconds": 1073,
+      "data_age_seconds": 3558,
       "reason": "Cloud five-family strategy candidate; historical order flow, spread and derivatives were unavailable and were not imputed."
     }
   ],
