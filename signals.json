@@ -1,7 +1,7 @@
 {
   "service": "NOVA read-only Toobit USDT-M five-family strategy scanner",
-  "generated_at": 1798853132373,
-  "exchange_server_time": 1798853132373,
+  "generated_at": 1798855894963,
+  "exchange_server_time": 1798855894963,
   "intervals": [
     "5m",
     "15m",
@@ -12,31 +12,31 @@
   "minimum_waiting_quality": 55,
   "symbols_considered": 50,
   "signals_count": 0,
-  "rejected_candidate_count": 5,
+  "rejected_candidate_count": 9,
   "rejected_candidates": [
     {
-      "symbol": "ADA-SWAP-USDT",
+      "symbol": "XRP-SWAP-USDT",
       "timeframe": "1h",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 23,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
-      "pattern_complete": true,
-      "candle_open_time": 1798848000000,
-      "candle_close_time": 1798851600000
-    },
-    {
-      "symbol": "QNT-SWAP-USDT",
-      "timeframe": "5m",
       "direction": "LONG",
       "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 33,
+      "quality_score": 44,
       "entry_plan_rejection": "LOW_QUALITY_SCORE",
       "pattern_complete": true,
-      "candle_open_time": 1798852800000,
-      "candle_close_time": 1798853100000
+      "candle_open_time": 1798851600000,
+      "candle_close_time": 1798855200000
+    },
+    {
+      "symbol": "BICO-SWAP-USDT",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 21,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": false,
+      "candle_open_time": 1798854300000,
+      "candle_close_time": 1798855200000
     },
     {
       "symbol": "1000PEPE-SWAP-USDT",
@@ -51,28 +51,76 @@
       "candle_close_time": 1798848000000
     },
     {
+      "symbol": "RED-SWAP-USDT",
+      "timeframe": "1h",
+      "direction": "SHORT",
+      "strategy": "Liquidity Sweep Reversal",
+      "regime": "RANGE",
+      "quality_score": 0,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": true,
+      "candle_open_time": 1798851600000,
+      "candle_close_time": 1798855200000
+    },
+    {
       "symbol": "SPELL-SWAP-USDT",
+      "timeframe": "1h",
+      "direction": "SHORT",
+      "strategy": "Breakout Retest",
+      "regime": "MIXED",
+      "quality_score": 9,
+      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "pattern_complete": false,
+      "candle_open_time": 1798851600000,
+      "candle_close_time": 1798855200000
+    },
+    {
+      "symbol": "TURBO-SWAP-USDT",
       "timeframe": "5m",
       "direction": "LONG",
       "strategy": "Liquidity Sweep Reversal",
       "regime": "MIXED",
-      "quality_score": 20,
+      "quality_score": 49,
       "entry_plan_rejection": "LOW_QUALITY_SCORE",
-      "pattern_complete": false,
-      "candle_open_time": 1798852800000,
-      "candle_close_time": 1798853100000
+      "pattern_complete": true,
+      "candle_open_time": 1798855500000,
+      "candle_close_time": 1798855800000
     },
     {
-      "symbol": "LTC-SWAP-USDT",
+      "symbol": "FIL-SWAP-USDT",
       "timeframe": "15m",
-      "direction": "SHORT",
-      "strategy": "Breakout Retest",
-      "regime": "MIXED",
-      "quality_score": 21,
-      "entry_plan_rejection": "RISK_TOO_HIGH",
+      "direction": "LONG",
+      "strategy": "Trend Pullback",
+      "regime": "UPTREND",
+      "quality_score": 42,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": false,
+      "candle_open_time": 1798854300000,
+      "candle_close_time": 1798855200000
+    },
+    {
+      "symbol": "FIL-SWAP-USDT",
+      "timeframe": "1h",
+      "direction": "LONG",
+      "strategy": "Trend Pullback",
+      "regime": "UPTREND",
+      "quality_score": 28,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
       "pattern_complete": false,
       "candle_open_time": 1798851600000,
-      "candle_close_time": 1798852500000
+      "candle_close_time": 1798855200000
+    },
+    {
+      "symbol": "M-SWAP-USDT",
+      "timeframe": "5m",
+      "direction": "LONG",
+      "strategy": "Liquidity Sweep Reversal",
+      "regime": "MIXED",
+      "quality_score": 35,
+      "entry_plan_rejection": "LOW_QUALITY_SCORE",
+      "pattern_complete": true,
+      "candle_open_time": 1798855500000,
+      "candle_close_time": 1798855800000
     }
   ],
   "confirmed_count": 0,
